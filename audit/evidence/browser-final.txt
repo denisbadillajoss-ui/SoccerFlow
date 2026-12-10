@@ -1,0 +1,262 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Login 320x568 no rendering exceptions
+00:03 +0 -1: Login 320x568 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 320x568 no rendering exceptions
+  
+00:03 +0 -1: Login 360x640 no rendering exceptions
+00:05 +0 -2: Login 360x640 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 360x640 no rendering exceptions
+  
+00:05 +0 -2: Login 375x667 no rendering exceptions
+00:06 +0 -3: Login 375x667 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 375x667 no rendering exceptions
+  
+00:06 +0 -3: Login 390x844 no rendering exceptions
+00:08 +0 -4: Login 390x844 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 390x844 no rendering exceptions
+  
+00:08 +0 -4: Login 393x852 no rendering exceptions
+00:09 +0 -5: Login 393x852 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 393x852 no rendering exceptions
+  
+00:09 +0 -5: Login 412x915 no rendering exceptions
+00:10 +0 -6: Login 412x915 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 412x915 no rendering exceptions
+  
+00:10 +0 -6: Login 430x932 no rendering exceptions
+00:12 +0 -7: Login 430x932 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 430x932 no rendering exceptions
+  
+00:12 +0 -7: Login 768x1024 no rendering exceptions
+00:13 +0 -8: Login 768x1024 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Login 768x1024 no rendering exceptions
+  
+00:13 +0 -8: Registro 320x568 no rendering exceptions
+00:15 +1 -8: Registro 360x640 no rendering exceptions
+00:16 +2 -8: Registro 375x667 no rendering exceptions
+00:17 +3 -8: Registro 390x844 no rendering exceptions
+00:18 +4 -8: Registro 393x852 no rendering exceptions
+00:20 +5 -8: Registro 412x915 no rendering exceptions
+00:21 +6 -8: Registro 430x932 no rendering exceptions
+00:22 +7 -8: Registro 768x1024 no rendering exceptions
+00:24 +8 -8: HomePage 320x568 no rendering exceptions
+00:25 +8 -9: HomePage 320x568 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 320x568 no rendering exceptions
+  
+00:25 +8 -9: HomePage 360x640 no rendering exceptions
+00:26 +8 -10: HomePage 360x640 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 360x640 no rendering exceptions
+  
+00:26 +8 -10: HomePage 375x667 no rendering exceptions
+00:27 +8 -11: HomePage 375x667 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 375x667 no rendering exceptions
+  
+00:27 +8 -11: HomePage 390x844 no rendering exceptions
+00:29 +8 -12: HomePage 390x844 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 390x844 no rendering exceptions
+  
+00:29 +8 -12: HomePage 393x852 no rendering exceptions
+00:30 +8 -13: HomePage 393x852 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 393x852 no rendering exceptions
+  
+00:30 +8 -13: HomePage 412x915 no rendering exceptions
+00:31 +8 -14: HomePage 412x915 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 412x915 no rendering exceptions
+  
+00:31 +8 -14: HomePage 430x932 no rendering exceptions
+00:32 +8 -15: HomePage 430x932 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 430x932 no rendering exceptions
+  
+00:32 +8 -15: HomePage 768x1024 no rendering exceptions
+00:34 +8 -16: HomePage 768x1024 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: HomePage 768x1024 no rendering exceptions
+  
+00:34 +8 -16: MiEquipo 320x568 no rendering exceptions
+00:35 +8 -17: MiEquipo 320x568 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 320x568 no rendering exceptions
+  
+00:35 +8 -17: MiEquipo 360x640 no rendering exceptions
+00:36 +8 -18: MiEquipo 360x640 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 360x640 no rendering exceptions
+  
+00:36 +8 -18: MiEquipo 375x667 no rendering exceptions
+00:38 +8 -19: MiEquipo 375x667 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 375x667 no rendering exceptions
+  
+00:38 +8 -19: MiEquipo 390x844 no rendering exceptions
+00:39 +8 -20: MiEquipo 390x844 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 390x844 no rendering exceptions
+  
+00:39 +8 -20: MiEquipo 393x852 no rendering exceptions
+00:40 +8 -21: MiEquipo 393x852 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 393x852 no rendering exceptions
+  
+00:40 +8 -21: MiEquipo 412x915 no rendering exceptions
+00:41 +8 -22: MiEquipo 412x915 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 412x915 no rendering exceptions
+  
+00:41 +8 -22: MiEquipo 430x932 no rendering exceptions
+00:43 +8 -23: MiEquipo 430x932 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 430x932 no rendering exceptions
+  
+00:43 +8 -23: MiEquipo 768x1024 no rendering exceptions
+00:44 +8 -24: MiEquipo 768x1024 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: MiEquipo 768x1024 no rendering exceptions
+  
+00:44 +8 -24: Equipos 320x568 no rendering exceptions
+00:45 +8 -25: Equipos 320x568 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 320x568 no rendering exceptions
+  
+00:45 +8 -25: Equipos 360x640 no rendering exceptions
+00:46 +8 -26: Equipos 360x640 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 360x640 no rendering exceptions
+  
+00:46 +8 -26: Equipos 375x667 no rendering exceptions
+00:48 +8 -27: Equipos 375x667 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 375x667 no rendering exceptions
+  
+00:48 +8 -27: Equipos 390x844 no rendering exceptions
+00:49 +8 -28: Equipos 390x844 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 390x844 no rendering exceptions
+  
+00:49 +8 -28: Equipos 393x852 no rendering exceptions
+00:50 +8 -29: Equipos 393x852 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 393x852 no rendering exceptions
+  
+00:50 +8 -29: Equipos 412x915 no rendering exceptions
+00:51 +8 -30: Equipos 412x915 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 412x915 no rendering exceptions
+  
+00:51 +8 -30: Equipos 430x932 no rendering exceptions
+00:52 +8 -31: Equipos 430x932 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 430x932 no rendering exceptions
+  
+00:52 +8 -31: Equipos 768x1024 no rendering exceptions
+00:54 +8 -32: Equipos 768x1024 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: Equipos 768x1024 no rendering exceptions
+  
+00:54 +8 -32: DetallesEquipos 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+00:55 +8 -33: DetallesEquipos 320x568 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 320x568 no rendering exceptions
+  
+00:55 +8 -33: DetallesEquipos 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+00:56 +8 -34: DetallesEquipos 360x640 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 360x640 no rendering exceptions
+  
+00:56 +8 -34: DetallesEquipos 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+00:57 +8 -35: DetallesEquipos 375x667 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 375x667 no rendering exceptions
+  
+00:57 +8 -35: DetallesEquipos 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+00:58 +8 -36: DetallesEquipos 390x844 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 390x844 no rendering exceptions
+  
+00:58 +8 -36: DetallesEquipos 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+00:59 +8 -37: DetallesEquipos 393x852 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 393x852 no rendering exceptions
+  
+00:59 +8 -37: DetallesEquipos 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:00 +8 -38: DetallesEquipos 412x915 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 412x915 no rendering exceptions
+  
+01:00 +8 -38: DetallesEquipos 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:01 +8 -39: DetallesEquipos 430x932 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 430x932 no rendering exceptions
+  
+01:01 +8 -39: DetallesEquipos 768x1024 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:02 +8 -40: DetallesEquipos 768x1024 no rendering exceptions [E]
+  Test failed. See exception logs above.
+  The test description was: DetallesEquipos 768x1024 no rendering exceptions
+  
+01:02 +8 -40: crearequipo 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:04 +9 -40: crearequipo 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:05 +10 -40: crearequipo 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:07 +11 -40: crearequipo 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:08 +12 -40: crearequipo 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:10 +13 -40: crearequipo 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:11 +14 -40: crearequipo 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:13 +15 -40: crearequipo 768x1024 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:14 +16 -40: Canchas 320x568 no rendering exceptions
+01:15 +17 -40: Canchas 360x640 no rendering exceptions
+01:17 +18 -40: Canchas 375x667 no rendering exceptions
+01:18 +19 -40: Canchas 390x844 no rendering exceptions
+01:19 +20 -40: Canchas 393x852 no rendering exceptions
+01:21 +21 -40: Canchas 412x915 no rendering exceptions
+01:22 +22 -40: Canchas 430x932 no rendering exceptions
+01:23 +23 -40: Canchas 768x1024 no rendering exceptions
+01:24 +24 -40: reservacancha 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:26 +25 -40: reservacancha 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:27 +26 -40: reservacancha 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:28 +27 -40: reservacancha 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:29 +28 -40: reservacancha 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:31 +29 -40: reservacancha 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:32 +30 -40: reservacancha 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:33 +31 -40: reservacancha 768x1024 no rendering exceptions

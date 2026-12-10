@@ -1,0 +1,3 @@
+CanvasKit bridge active for audit browser only
+Served SDK CanvasKit chromium/canvaskit.wasm
+Served SDK CanvasKit chromium/canvaskit.js

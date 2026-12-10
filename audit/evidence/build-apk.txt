@@ -1,0 +1,14 @@
+[1/1] Android SDK
+  ├─ [1/6] android-arm-profile/windows-x64                         817ms
+  ├─ [2/6] android-arm-release/windows-x64                         235ms
+  ├─ [3/6] android-arm64-profile/windows-x64                       249ms
+  ├─ [4/6] android-arm64-release/windows-x64                       206ms
+  ├─ [5/6] android-x64-profile/windows-x64                         278ms
+  └─ [6/6] android-x64-release/windows-x64                         213ms
+flutter : [!] No Android SDK found. Try setting the ANDROID_HOME environment variable.
+At line:2 char:1
++ flutter build apk --debug --no-pub *> audit/evidence/build-apk.txt; e ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([!] No Android ...nment variable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,0 +1,109 @@
+✖ new user can read own missing profile before Create User Document (34.9844ms)
+✔ owner can create and read profile with matching UID (19.9444ms)
+✖ user cannot promote own role to admin (11.5223ms)
+✔ user can complete own name and phone without changing identity (11.4858ms)
+✔ cannot read another user private profile (14.8731ms)
+✖ owner can update same team document (18.8585ms)
+✖ regular user cannot create official matches (13.8043ms)
+✖ regular user cannot delete gallery images (11.4747ms)
+✔ reservation writes remain blocked while exclusivity is unimplemented (7.711ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 4
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 289.6515
+
+✖ failing tests:
+
+test at audit\firestore_rules.test.mjs:26:1
+✖ new user can read own missing profile before Create User Document (34.9844ms)
+  AssertionError [ERR_ASSERTION]: Missing own profile must be readable as not found, not permission denied
+  
+  403 !== 404
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:28:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:38:1
+✖ user cannot promote own role to admin (11.5223ms)
+  AssertionError [ERR_ASSERTION]: Profile permissions must protect privileged fields
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:40:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:53:1
+✖ owner can update same team document (18.8585ms)
+  AssertionError [ERR_ASSERTION]: Owner update is part of the existing edit flow
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:58:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:60:1
+✖ regular user cannot create official matches (13.8043ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:64:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:66:1
+✖ regular user cannot delete gallery images (11.4747ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:69:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

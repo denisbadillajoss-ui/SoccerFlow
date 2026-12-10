@@ -1,0 +1,317 @@
+Dart test runner browser host running
+Null check operator used on a null value
+host.dart.js 15409:12  main_closure.call$0
+host.dart.js 4089:16   StaticClosure._rootRun
+host.dart.js 10850:39  _CustomZone.run$1$1
+host.dart.js 4190:88   Object.runZonedGuarded
+host.dart.js 7282:9    main
+host.dart.js 16464:7   <fn>
+host.dart.js 16445:7   <fn>
+host.dart.js 16458:5   dartProgram
+host.dart.js 16467:3   <fn>
+
+Starting suite http://localhost:59420/audit_browser_test.html
+Appended iframe with src http://localhost:59420/audit_browser_test.html#%7B%22metadata%22:%7B%22testOn%22:%22browser%22,%22timeout%22:%7B%22duration%22:90000000,%22scaleFactor%22:null%7D,%22skip%22:null,%22skipReason%22:null,%22verboseTrace%22:null,%22chainStackTraces%22:true,%22retry%22:null,%22tags%22:%5B%5D,%22onPlatform%22:%5B%5D,%22forTag%22:%7B%7D,%22languageVersionComment%22:null%7D,%22browser%22:%22chrome%22%7D
+Injecting <script> tag. Using callback.
+DDC is about to load 1/2 scripts with pool size = 1000
+DDC is about to load 1277/1277 scripts with pool size = 1000
+Starting application from main method in: org-dartlang-app:///main.dart.
+registerExtension() from dart:developer is only supported in build/run/test environments where the developer event method hooks have been set by package:dwds v11.1.0 or higher.
+Injecting <script> tag. Using callback.
+DDC is about to load 1/2 scripts with pool size = 1000
+DDC is about to load 1277/1277 scripts with pool size = 1000
+Starting application from main method in: org-dartlang-app:///main.dart.
+registerExtension() from dart:developer is only supported in build/run/test environments where the developer event method hooks have been set by package:dwds v11.1.0 or higher.
+Font manifest does not exist at `assets/FontManifest.json` - ignoring.
+Connecting channel for suite http://localhost:59420/audit_browser_test.html
+AUDIT: initialize demo Firebase
+TrustedTypes available. Creating policy: flutterfire-firebase_core
+Initializing Firebase firebase_core
+TrustedTypes available. Creating policy: flutterfire-firebase_auth
+Initializing Firebase firebase_auth
+TrustedTypes available. Creating policy: flutterfire-firebase_firestore
+Initializing Firebase firebase_firestore
+AUDIT: connect auth emulator
+WARNING: You are using the Auth Emulator, which is intended for local testing only.  Do not use with production credentials.
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: '/'
+  Actual: '/homePage'
+   Which: is different. Both strings start the same, but the actual value also has the following
+trailing characters: homePage
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:matcher/src/expect/expect.dart 187:31                                     fail
+package:matcher/src/expect/expect.dart 182:3                                      _expect
+package:matcher/src/expect/expect.dart 65:3                                       expect$
+package:flutter_test/src/widget_tester.dart 473:18                                expect$
+audit_browser_test.dart 193:7                                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 96:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 49:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+package:fake_async/fake_async.dart 189:17                                         <fn>
+package:fake_async/fake_async.dart 200:19                                         flushMicrotasks
+package:flutter_test/src/binding.dart 2510:18                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+dart-sdk/lib/async/zone.dart 743:23                                               <fn>
+dart-sdk/lib/async/schedule_microtask.dart 40:34                                  _microtaskLoop
+dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+(elided 14 frames from package:stack_trace)
+
+The test description was:
+  Flow Login credentials then logout protects private route
+════════════════════════════════════════════════════════════════════════════════════════════════════
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: '/'
+  Actual: '/homePage'
+   Which: is different. Both strings start the same, but the actual value also has the following
+trailing characters: homePage
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:matcher/src/expect/expect.dart 187:31                                     fail
+package:matcher/src/expect/expect.dart 182:3                                      _expect
+package:matcher/src/expect/expect.dart 65:3                                       expect$
+package:flutter_test/src/widget_tester.dart 473:18                                expect$
+audit_browser_test.dart 209:7                                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 96:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 49:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+package:fake_async/fake_async.dart 189:17                                         <fn>
+package:fake_async/fake_async.dart 200:19                                         flushMicrotasks
+package:flutter_test/src/binding.dart 2510:18                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+dart-sdk/lib/async/zone.dart 743:23                                               <fn>
+dart-sdk/lib/async/schedule_microtask.dart 40:34                                  _microtaskLoop
+dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+(elided 14 frames from package:stack_trace)
+
+The test description was:
+  Flow active session continues without overwriting profile
+════════════════════════════════════════════════════════════════════════════════════════════════════
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following FirebaseException was thrown running a test:
+[cloud_firestore/permission-denied]
+evaluation error at L6:22 for 'get' @ L6, Null value error. for 'get' @ L6
+
+When the exception was thrown, this was the stack
+
+The test description was:
+  Flow new registration must complete UID profile before Home
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test (but after the test had completed):
+Expected: '/'
+  Actual: '/registro'
+   Which: is different. Both strings start the same, but the actual value also has the following
+trailing characters: registro
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+package:matcher/src/expect/expect.dart 187:31                                     fail
+package:matcher/src/expect/expect.dart 182:3                                      _expect
+package:matcher/src/expect/expect.dart 65:3                                       expect$
+package:flutter_test/src/widget_tester.dart 473:18                                expect$
+audit_browser_test.dart 245:7                                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 96:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 499:7                complete
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 566:12               _asyncReturn
+audit_browser_test.dart 49:1                                                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+package:fake_async/fake_async.dart 189:17                                         <fn>
+package:fake_async/fake_async.dart 200:19                                         flushMicrotasks
+package:flutter_test/src/binding.dart 2510:18                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+dart-sdk/lib/async/zone.dart 743:23                                               <fn>
+dart-sdk/lib/async/schedule_microtask.dart 40:34                                  _microtaskLoop
+dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+(elided 14 frames from package:stack_trace)
+════════════════════════════════════════════════════════════════════════════════════════════════════

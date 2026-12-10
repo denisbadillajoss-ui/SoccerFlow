@@ -1,0 +1,3 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/widget_test.dart
+00:00 +0: C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/widget_test.dart: test setup works
+00:00 +1: All tests passed!

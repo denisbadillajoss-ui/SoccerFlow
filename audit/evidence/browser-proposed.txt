@@ -1,0 +1,41 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:01 +0: Flow new registration must complete UID profile before Home
+00:05 +0 -1: Flow new registration must complete UID profile before Home [E]
+  Test failed. See exception logs above.
+  The test description was: Flow new registration must complete UID profile before Home
+  
+  Test failed. See exception logs above.
+  The test description was: Flow new registration must complete UID profile before Home
+  
+00:06 +0 -1: Flow selected team search details and return
+00:12 +0 -2: Flow selected team search details and return [E]
+  Test failed. See exception logs above.
+  The test description was: Flow selected team search details and return
+  
+00:12 +0 -2: Team create edit and reload preserves document identity
+00:19 +0 -3: Team create edit and reload preserves document identity [E]
+  Test failed. See exception logs above.
+  The test description was: Team create edit and reload preserves document identity
+  
+00:19 +0 -3: Recovery missing profile preserves authenticated UID
+00:23 +0 -4: Recovery missing profile preserves authenticated UID [E]
+  Test failed. See exception logs above.
+  The test description was: Recovery missing profile preserves authenticated UID
+  
+  Test failed. See exception logs above.
+  The test description was: Recovery missing profile preserves authenticated UID
+  
+00:25 +0 -4: (tearDownAll)
+00:25 +0 -4: Some tests failed.
+
+Failing tests:
+  test\audit_browser_test.dart: Flow new registration must complete UID profile before Home
+  test\audit_browser_test.dart: Flow selected team search details and return
+  test\audit_browser_test.dart: Recovery missing profile preserves authenticated UID
+  test\audit_browser_test.dart: Team create edit and reload preserves document identity

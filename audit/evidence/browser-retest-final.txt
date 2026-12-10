@@ -1,0 +1,24 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Flow Login credentials then logout protects private route
+AUDIT logout: global=null, routerUser=null
+00:14 +0 -1: Flow Login credentials then logout protects private route [E]
+  Test failed. See exception logs above.
+  The test description was: Flow Login credentials then logout protects private route
+  
+00:14 +0 -1: Flow selected team search details and return
+00:18 +0 -2: Flow selected team search details and return [E]
+  Test failed. See exception logs above.
+  The test description was: Flow selected team search details and return
+  
+00:18 +0 -2: (tearDownAll)
+00:18 +0 -2: Some tests failed.
+
+Failing tests:
+  test\audit_browser_test.dart: Flow Login credentials then logout protects private route
+  test\audit_browser_test.dart: Flow selected team search details and return
