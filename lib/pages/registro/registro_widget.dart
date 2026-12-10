@@ -318,6 +318,10 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                     ),
                                     FFButtonWidget(
                                       onPressed: () async {
+                                        FFAppState().ultimoCodigoReserva = '';
+                                        FFAppState().update(() {});
+                                        _model.recuperarPerfil = false;
+                                        safeSetState(() {});
                                         GoRouter.of(context).prepareAuthEvent();
                                         await authManager.signOut();
                                         GoRouter.of(context)
@@ -1269,6 +1273,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                       ))
                                         FFButtonWidget(
                                           onPressed: () async {
+                                            var _shouldSetState = false;
                                             if (loggedIn &&
                                                 !_model.completarPerfil!) {
                                               _model.elegirCuenta = true;
@@ -1289,7 +1294,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                 safeSetState(() {});
                                                 GoRouter.of(context)
                                                     .prepareAuthEvent();
-
+                                                _model.errorRegistro = null;
                                                 final user = await authManager
                                                     .createAccountWithEmail(
                                                   context,
@@ -1298,18 +1303,35 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                   _model
                                                       .contrasenaTextController
                                                       .text,
+                                                  onError: (error) => _model
+                                                      .errorRegistro = error,
+                                                  showErrorSnackbar: false,
                                                 );
-                                                if (user == null) {
+                                                if (user != null) {
+                                                  await UsersRecord.collection
+                                                      .doc(user.uid)
+                                                      .update(
+                                                          createUsersRecordData(
+                                                        rol: 'jugador',
+                                                      ));
+                                                } else if (_model
+                                                        .errorRegistro ==
+                                                    null) {
                                                   return;
                                                 }
 
-                                                await UsersRecord.collection
-                                                    .doc(user.uid)
-                                                    .update(
-                                                        createUsersRecordData(
-                                                      rol: 'jugador',
-                                                    ));
-
+                                                _shouldSetState = true;
+                                                if (_model.errorRegistro !=
+                                                        null &&
+                                                    _model.errorRegistro !=
+                                                        '') {
+                                                  _model.mensaje =
+                                                      _model.errorRegistro;
+                                                  safeSetState(() {});
+                                                  if (_shouldSetState)
+                                                    safeSetState(() {});
+                                                  return;
+                                                }
                                                 if (loggedIn) {
                                                   _model.uidObjetivo =
                                                       currentUserUid;
@@ -1330,6 +1352,9 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                     .numeroTextController.text,
                                               );
                                             }
+
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
                                           },
                                           text: _model.completarPerfil!
                                               ? 'Guardar perfil'
@@ -1400,25 +1425,41 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                               safeSetState(() {});
                                               GoRouter.of(context)
                                                   .prepareAuthEvent();
-
+                                              _model.errorRecuperacion = null;
                                               final user = await authManager
                                                   .signInWithEmail(
                                                 context,
                                                 _model.correoObjetivo!,
                                                 _model.contrasenaTextController
                                                     .text,
+                                                onError: (error) => _model
+                                                    .errorRecuperacion = error,
+                                                showErrorSnackbar: false,
                                               );
-                                              if (user == null) {
+                                              if (user == null &&
+                                                  _model.errorRecuperacion ==
+                                                      null) {
                                                 return;
                                               }
 
-                                              await _model.guardarDatosPerfil(
-                                                context,
-                                                nombre: _model
-                                                    .nombreTextController.text,
-                                                telefono: _model
-                                                    .numeroTextController.text,
-                                              );
+                                              if (_model.errorRecuperacion !=
+                                                      null &&
+                                                  _model.errorRecuperacion !=
+                                                      '') {
+                                                _model.mensaje =
+                                                    _model.errorRecuperacion;
+                                                safeSetState(() {});
+                                              } else {
+                                                await _model.guardarDatosPerfil(
+                                                  context,
+                                                  nombre: _model
+                                                      .nombreTextController
+                                                      .text,
+                                                  telefono: _model
+                                                      .numeroTextController
+                                                      .text,
+                                                );
+                                              }
                                             } else {
                                               _model.elegirCuenta = loggedIn;
                                               safeSetState(() {});
@@ -1430,6 +1471,8 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                   'La sesión cambió. Volvé a elegir tu cuenta.';
                                               safeSetState(() {});
                                             }
+
+                                            safeSetState(() {});
                                           },
                                           text: FFLocalizations.of(context)
                                               .getText(

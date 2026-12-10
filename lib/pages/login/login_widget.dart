@@ -604,94 +604,136 @@ class _LoginWidgetState extends State<LoginWidget> {
                                           (FFMainAxisAlignment.center)
                                               .flutterValue,
                                       children: [
-                                        FFButtonWidget(
-                                          onPressed: () async {
-                                            if ((_model.correoTextController
-                                                            .text ==
-                                                        null ||
-                                                    _model.correoTextController
-                                                            .text ==
-                                                        '') ||
-                                                (_model.contrasenaTextController
-                                                            .text ==
-                                                        null ||
-                                                    _model.contrasenaTextController
-                                                            .text ==
-                                                        '')) {
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'Ingresá tu correo y contraseña.',
-                                                    style: TextStyle(),
+                                        Expanded(
+                                          child: FFButtonWidget(
+                                            onPressed: () async {
+                                              var _shouldSetState = false;
+                                              if ((_model.correoTextController
+                                                              .text ==
+                                                          null ||
+                                                      _model.correoTextController
+                                                              .text ==
+                                                          '') ||
+                                                  (_model.contrasenaTextController
+                                                              .text ==
+                                                          null ||
+                                                      _model.contrasenaTextController
+                                                              .text ==
+                                                          '')) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      'Ingresá tu correo y contraseña.',
+                                                      style: TextStyle(),
+                                                    ),
+                                                    duration: Duration(
+                                                        milliseconds: 4000),
                                                   ),
-                                                  duration: Duration(
-                                                      milliseconds: 4000),
-                                                ),
+                                                );
+                                                if (_shouldSetState)
+                                                  safeSetState(() {});
+                                                return;
+                                              }
+                                              FFAppState().ultimoCodigoReserva =
+                                                  '';
+                                              FFAppState().update(() {});
+                                              GoRouter.of(context)
+                                                  .prepareAuthEvent();
+                                              _model.errorAcceso = null;
+                                              final user = await authManager
+                                                  .signInWithEmail(
+                                                context,
+                                                _model
+                                                    .correoTextController.text,
+                                                _model.contrasenaTextController
+                                                    .text,
+                                                onError: (error) =>
+                                                    _model.errorAcceso = error,
+                                                showErrorSnackbar: false,
                                               );
-                                              return;
-                                            }
-                                            GoRouter.of(context)
-                                                .prepareAuthEvent();
+                                              if (user == null &&
+                                                  _model.errorAcceso == null) {
+                                                return;
+                                              }
 
-                                            final user = await authManager
-                                                .signInWithEmail(
-                                              context,
-                                              _model.correoTextController.text,
-                                              _model.contrasenaTextController
-                                                  .text,
-                                            );
-                                            if (user == null) {
-                                              return;
-                                            }
-
-                                            if (loggedIn) {
-                                              context.goNamedAuth(
-                                                  HomePageWidget.routeName,
-                                                  context.mounted);
-                                            } else {
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    'No se pudo iniciar sesión. Revisá tu correo y contraseña e intentá de nuevo.',
-                                                    style: TextStyle(),
+                                              _shouldSetState = true;
+                                              if (_model.errorAcceso != null &&
+                                                  _model.errorAcceso != '') {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      _model.errorAcceso!,
+                                                      style: TextStyle(),
+                                                    ),
+                                                    duration: Duration(
+                                                        milliseconds: 4000),
                                                   ),
-                                                  duration: Duration(
-                                                      milliseconds: 4000),
-                                                ),
-                                              );
-                                            }
-                                          },
-                                          text: FFLocalizations.of(context)
-                                              .getText(
-                                            'xpczt6a5' /* Entrar */,
-                                          ),
-                                          icon: Icon(
-                                            Icons.login,
-                                            size: 18.0,
-                                          ),
-                                          options: FFButtonOptions(
-                                            width: MediaQuery.sizeOf(context)
-                                                    .width *
-                                                0.4,
-                                            height: 56.0,
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    4.0, 0.0, 4.0, 0.0),
-                                            iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 4.0, 0.0),
-                                            iconColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .info,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
-                                            textStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .titleSmall
-                                                .override(
-                                                  font: GoogleFonts.interTight(
+                                                );
+                                              } else if (loggedIn) {
+                                                context.goNamedAuth(
+                                                    HomePageWidget.routeName,
+                                                    context.mounted);
+                                              } else {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                    content: Text(
+                                                      'No se pudo iniciar sesión. Revisá tu correo y contraseña e intentá de nuevo.',
+                                                      style: TextStyle(),
+                                                    ),
+                                                    duration: Duration(
+                                                        milliseconds: 4000),
+                                                  ),
+                                                );
+                                              }
+
+                                              if (_shouldSetState)
+                                                safeSetState(() {});
+                                            },
+                                            text: FFLocalizations.of(context)
+                                                .getText(
+                                              'xpczt6a5' /* Entrar */,
+                                            ),
+                                            icon: Icon(
+                                              Icons.login,
+                                              size: 18.0,
+                                            ),
+                                            options: FFButtonOptions(
+                                              width: double.infinity,
+                                              height: 56.0,
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(4.0, 0.0, 4.0, 0.0),
+                                              iconPadding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 4.0, 0.0),
+                                              iconColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .info,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              textStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleSmall
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.interTight(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .info,
+                                                    letterSpacing: 0.0,
                                                     fontWeight:
                                                         FlutterFlowTheme.of(
                                                                 context)
@@ -703,60 +745,60 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                             .titleSmall
                                                             .fontStyle,
                                                   ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontStyle,
-                                                ),
-                                            elevation: 0.0,
-                                            borderRadius:
-                                                BorderRadius.circular(24.0),
+                                              elevation: 0.0,
+                                              borderRadius:
+                                                  BorderRadius.circular(24.0),
+                                            ),
                                           ),
                                         ),
-                                        FFButtonWidget(
-                                          onPressed: () async {
-                                            context.pushNamed(
-                                                RegistroWidget.routeName);
-                                          },
-                                          text: FFLocalizations.of(context)
-                                              .getText(
-                                            'y97cxhtx' /* Registrarme */,
-                                          ),
-                                          icon: Icon(
-                                            Icons.person_add,
-                                            size: 18.0,
-                                          ),
-                                          options: FFButtonOptions(
-                                            width: MediaQuery.sizeOf(context)
-                                                    .width *
-                                                0.4,
-                                            height: 56.0,
-                                            padding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    4.0, 0.0, 4.0, 0.0),
-                                            iconPadding:
-                                                EdgeInsetsDirectional.fromSTEB(
-                                                    0.0, 0.0, 4.0, 0.0),
-                                            iconColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .info,
-                                            color: FlutterFlowTheme.of(context)
-                                                .primary,
-                                            textStyle: FlutterFlowTheme.of(
-                                                    context)
-                                                .titleSmall
-                                                .override(
-                                                  font: GoogleFonts.interTight(
+                                        Expanded(
+                                          child: FFButtonWidget(
+                                            onPressed: () async {
+                                              context.pushNamed(
+                                                  RegistroWidget.routeName);
+                                            },
+                                            text: FFLocalizations.of(context)
+                                                .getText(
+                                              'y97cxhtx' /* Registrarme */,
+                                            ),
+                                            icon: Icon(
+                                              Icons.person_add,
+                                              size: 18.0,
+                                            ),
+                                            options: FFButtonOptions(
+                                              width: double.infinity,
+                                              height: 56.0,
+                                              padding: EdgeInsetsDirectional
+                                                  .fromSTEB(4.0, 0.0, 4.0, 0.0),
+                                              iconPadding: EdgeInsetsDirectional
+                                                  .fromSTEB(0.0, 0.0, 4.0, 0.0),
+                                              iconColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .info,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .primary,
+                                              textStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleSmall
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.interTight(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleSmall
+                                                              .fontStyle,
+                                                    ),
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .info,
+                                                    letterSpacing: 0.0,
                                                     fontWeight:
                                                         FlutterFlowTheme.of(
                                                                 context)
@@ -768,24 +810,10 @@ class _LoginWidgetState extends State<LoginWidget> {
                                                             .titleSmall
                                                             .fontStyle,
                                                   ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .info,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleSmall
-                                                          .fontStyle,
-                                                ),
-                                            elevation: 0.0,
-                                            borderRadius:
-                                                BorderRadius.circular(24.0),
+                                              elevation: 0.0,
+                                              borderRadius:
+                                                  BorderRadius.circular(24.0),
+                                            ),
                                           ),
                                         ),
                                       ].divide(SizedBox(width: 8.0)),

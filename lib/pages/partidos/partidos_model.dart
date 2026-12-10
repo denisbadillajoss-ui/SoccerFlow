@@ -9,6 +9,7 @@ import '/pages/nav_bar_soccer/nav_bar_soccer_widget.dart';
 import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'partidos_widget.dart' show PartidosWidget;
 import 'package:flutter/material.dart';
@@ -16,12 +17,9 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class PartidosModel extends FlutterFlowModel<PartidosWidget> {
-  ///  Local state fields for this page.
-
-  String? busqueda = '';
-
   ///  State fields for stateful widgets in this page.
 
+  Completer<List<PartidosRecord>>? firestoreRequestCompleter;
   // Model for NavBarSoccer component.
   late NavBarSoccerModel navBarSoccerModel;
 
@@ -33,5 +31,21 @@ class PartidosModel extends FlutterFlowModel<PartidosWidget> {
   @override
   void dispose() {
     navBarSoccerModel.dispose();
+  }
+
+  /// Additional helper methods.
+  Future waitForFirestoreRequestCompleted({
+    double minWait = 0,
+    double maxWait = double.infinity,
+  }) async {
+    final stopwatch = Stopwatch()..start();
+    while (true) {
+      await Future.delayed(Duration(milliseconds: 50));
+      final timeElapsed = stopwatch.elapsedMilliseconds;
+      final requestComplete = firestoreRequestCompleter?.isCompleted ?? false;
+      if (timeElapsed > maxWait || (requestComplete && timeElapsed > minWait)) {
+        break;
+      }
+    }
   }
 }

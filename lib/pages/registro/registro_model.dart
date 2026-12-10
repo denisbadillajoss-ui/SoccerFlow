@@ -115,6 +115,11 @@ class RegistroModel extends FlutterFlowModel<RegistroWidget> {
     return null;
   }
 
+  // Stores action output result for [Auth - Create Account] action in Button widget.
+  String? errorRegistro;
+  // Stores action output result for [Auth - Log In] action in Button widget.
+  String? errorRecuperacion;
+
   @override
   void initState(BuildContext context) {
     nombreTextControllerValidator = _nombreTextControllerValidator;
@@ -175,6 +180,10 @@ class RegistroModel extends FlutterFlowModel<RegistroWidget> {
         elegirCuenta = false;
         updatePage(() {});
         mensaje = '';
+        updatePage(() {});
+        FFAppState().ultimoCodigoReserva = '';
+        FFAppState().update(() {});
+        recuperarPerfil = false;
         updatePage(() {});
         GoRouter.of(context).prepareAuthEvent();
         await authManager.signOut();

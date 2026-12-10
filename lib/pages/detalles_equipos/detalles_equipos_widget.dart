@@ -208,7 +208,6 @@ class _DetallesEquiposWidgetState extends State<DetallesEquiposWidget> {
                                         child: Text(
                                           _model
                                               .datosEquipo.firstOrNull!.nombre,
-                                          maxLines: 3,
                                           style: FlutterFlowTheme.of(context)
                                               .titleLarge
                                               .override(
@@ -405,14 +404,42 @@ class _DetallesEquiposWidgetState extends State<DetallesEquiposWidget> {
                                                   .fontStyle,
                                         ),
                                   ),
-                                  Text(
-                                    FFLocalizations.of(context).getText(
-                                      'a5hsea6g' /* Agenda no disponible */,
-                                    ),
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyLarge
-                                        .override(
-                                          font: GoogleFonts.inter(
+                                  InkWell(
+                                    splashColor: Colors.transparent,
+                                    focusColor: Colors.transparent,
+                                    hoverColor: Colors.transparent,
+                                    highlightColor: Colors.transparent,
+                                    onTap: () async {
+                                      context.pushNamed(
+                                        PartidosWidget.routeName,
+                                        queryParameters: {
+                                          'equipoRef': serializeParam(
+                                            widget!.equipoRef,
+                                            ParamType.DocumentReference,
+                                          ),
+                                        }.withoutNulls,
+                                      );
+                                    },
+                                    child: Text(
+                                      FFLocalizations.of(context).getText(
+                                        'a5hsea6g' /* Consultar la agenda del equipo */,
+                                      ),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyLarge
+                                          .override(
+                                            font: GoogleFonts.inter(
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyLarge
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyLarge
+                                                      .fontStyle,
+                                            ),
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            letterSpacing: 0.0,
                                             fontWeight:
                                                 FlutterFlowTheme.of(context)
                                                     .bodyLarge
@@ -422,22 +449,11 @@ class _DetallesEquiposWidgetState extends State<DetallesEquiposWidget> {
                                                     .bodyLarge
                                                     .fontStyle,
                                           ),
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
-                                          letterSpacing: 0.0,
-                                          fontWeight:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyLarge
-                                                  .fontWeight,
-                                          fontStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyLarge
-                                                  .fontStyle,
-                                        ),
+                                    ),
                                   ),
                                   Text(
                                     FFLocalizations.of(context).getText(
-                                      'movf80xe' /* La agenda de este equipo no es... */,
+                                      'movf80xe' /* Tocá la agenda para ver los pa... */,
                                     ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
@@ -483,7 +499,7 @@ class _DetallesEquiposWidgetState extends State<DetallesEquiposWidget> {
                                             title: Text(
                                                 'Incorporaciones no habilitadas'),
                                             content: Text(
-                                                'No hay un proceso de solicitud y aprobación disponible para este datosEquipo.first. No se modificó tu equipo actual.'),
+                                                'No hay un proceso de solicitud y aprobación disponible para este equipo. No se modificó tu equipo actual.'),
                                             actions: [
                                               TextButton(
                                                 onPressed: () => Navigator.pop(

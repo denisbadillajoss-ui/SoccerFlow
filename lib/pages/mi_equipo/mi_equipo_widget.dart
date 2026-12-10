@@ -715,6 +715,10 @@ class _MiEquipoWidgetState extends State<MiEquipoWidget> {
                             safeSetState(() {});
                             _model.equipoActual = [];
                             safeSetState(() {});
+                            _model.tieneReferencia = false;
+                            safeSetState(() {});
+                            FFAppState().ultimoCodigoReserva = '';
+                            FFAppState().update(() {});
                             GoRouter.of(context).prepareAuthEvent();
                             await authManager.signOut();
                             GoRouter.of(context).clearRedirectLocation();

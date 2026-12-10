@@ -62,7 +62,8 @@ class _NavBarSoccerWidgetState extends State<NavBarSoccerWidget> {
               child: FlutterFlowIconButton(
                 borderRadius: 16.0,
                 buttonSize: 48.0,
-                fillColor: getCurrentRoute(context) == '/'
+                fillColor: (getCurrentRoute(context) == '/') ||
+                        (getCurrentRoute(context) == '/homePage')
                     ? FlutterFlowTheme.of(context).secondary
                     : FlutterFlowTheme.of(context).tertiary,
                 icon: Icon(
@@ -71,7 +72,8 @@ class _NavBarSoccerWidgetState extends State<NavBarSoccerWidget> {
                   size: 30.0,
                 ),
                 onPressed: () async {
-                  if (getCurrentRoute(context) != '/') {
+                  if ((getCurrentRoute(context) != '/') &&
+                      (getCurrentRoute(context) != '/homePage')) {
                     context.goNamed(HomePageWidget.routeName);
                   }
                 },

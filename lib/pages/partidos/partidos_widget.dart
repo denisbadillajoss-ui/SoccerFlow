@@ -9,6 +9,7 @@ import '/pages/nav_bar_soccer/nav_bar_soccer_widget.dart';
 import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -17,7 +18,12 @@ import 'partidos_model.dart';
 export 'partidos_model.dart';
 
 class PartidosWidget extends StatefulWidget {
-  const PartidosWidget({super.key});
+  const PartidosWidget({
+    super.key,
+    this.equipoRef,
+  });
+
+  final DocumentReference? equipoRef;
 
   static String routeName = 'Partidos';
   static String routePath = '/partidos';
@@ -70,7 +76,7 @@ class _PartidosWidgetState extends State<PartidosWidget> {
                 size: 24.0,
               ),
               onPressed: () async {
-                context.goNamed(HomePageWidget.routeName);
+                context.safePop();
               },
             ),
           )),
@@ -91,7 +97,23 @@ class _PartidosWidgetState extends State<PartidosWidget> {
                   fontStyle: FlutterFlowTheme.of(context).appBarTitle.fontStyle,
                 ),
           ),
-          actions: [],
+          actions: [
+            MergeSemantics(
+                child: Semantics(
+              label: 'Actualizar partidos',
+              child: FlutterFlowIconButton(
+                buttonSize: 48.0,
+                icon: Icon(
+                  Icons.refresh,
+                  color: FlutterFlowTheme.of(context).primary,
+                  size: 24.0,
+                ),
+                onPressed: () async {
+                  safeSetState(() => _model.firestoreRequestCompleter = null);
+                },
+              ),
+            )),
+          ],
           centerTitle: true,
           elevation: 0.0,
         ),
@@ -132,10 +154,13 @@ class _PartidosWidgetState extends State<PartidosWidget> {
                 child: Padding(
                   padding: EdgeInsets.all(16.0),
                   child: FutureBuilder<List<PartidosRecord>>(
-                    future: queryPartidosRecordOnce(
-                      queryBuilder: (partidosRecord) =>
-                          partidosRecord.orderBy('fecha'),
-                    ),
+                    future: (_model.firestoreRequestCompleter ??=
+                            Completer<List<PartidosRecord>>()
+                              ..complete(queryPartidosRecordOnce(
+                                queryBuilder: (partidosRecord) =>
+                                    partidosRecord.orderBy('fecha'),
+                              )))
+                        .future,
                     builder: (context, snapshot) {
                       // Customize what your widget looks like when it's loading.
                       if (!snapshot.hasData) {
@@ -151,150 +176,314 @@ class _PartidosWidgetState extends State<PartidosWidget> {
                           ),
                         );
                       }
-                      List<PartidosRecord> listaEquiposPartidosRecordList =
+                      List<PartidosRecord> listaPartidosPartidosRecordList =
                           snapshot.data!;
 
                       return ListView.separated(
                         padding: EdgeInsets.zero,
                         primary: false,
                         scrollDirection: Axis.vertical,
-                        itemCount: listaEquiposPartidosRecordList.length,
+                        itemCount: listaPartidosPartidosRecordList.length,
                         separatorBuilder: (_, __) => SizedBox(height: 12.0),
-                        itemBuilder: (context, listaEquiposIndex) {
-                          final listaEquiposPartidosRecord =
-                              listaEquiposPartidosRecordList[listaEquiposIndex];
-                          return Container(
-                            decoration: BoxDecoration(
-                              color: FlutterFlowTheme.of(context).secondary,
-                              borderRadius: BorderRadius.circular(20.0),
+                        itemBuilder: (context, listaPartidosIndex) {
+                          final listaPartidosPartidosRecord =
+                              listaPartidosPartidosRecordList[
+                                  listaPartidosIndex];
+                          return Visibility(
+                            visible: valueOrDefault<bool>(
+                              (widget!.equipoRef == null) ||
+                                  (listaPartidosPartidosRecord.equipoLocalRef ==
+                                      widget!.equipoRef) ||
+                                  (listaPartidosPartidosRecord
+                                          .equipoVisitaRef ==
+                                      widget!.equipoRef),
+                              false,
                             ),
-                            child: Padding(
-                              padding: EdgeInsets.all(16.0),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.max,
-                                mainAxisAlignment:
-                                    (FFMainAxisAlignment.start).flutterValue,
-                                crossAxisAlignment:
-                                    (FFCrossAxisAlignment.center).flutterValue,
-                                textBaseline: TextBaseline.alphabetic,
-                                children: [
-                                  Icon(
-                                    Icons.sports_soccer,
-                                    color: FlutterFlowTheme.of(context).primary,
-                                    size: 24.0,
-                                  ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          20.0, 0.0, 0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        mainAxisAlignment:
-                                            (FFMainAxisAlignment.start)
-                                                .flutterValue,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.start)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Text(
-                                            functions.formatoMarcador(
-                                                listaEquiposPartidosRecord
-                                                    .golesLocal,
-                                                listaEquiposPartidosRecord
-                                                    .golesVisita),
-                                            style: FlutterFlowTheme.of(context)
-                                                .titleMedium
-                                                .override(
-                                                  font: GoogleFonts.interTight(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .titleMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primary,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .titleMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                          Text(
-                                            '${functions.fechaCorta(listaEquiposPartidosRecord.fecha)} · ${functions.etiquetaEstado(listaEquiposPartidosRecord.estado)}',
-                                            style: FlutterFlowTheme.of(context)
-                                                .bodyMedium
-                                                .override(
-                                                  font: GoogleFonts.inter(
-                                                    fontWeight:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontWeight,
-                                                    fontStyle:
-                                                        FlutterFlowTheme.of(
-                                                                context)
-                                                            .bodyMedium
-                                                            .fontStyle,
-                                                  ),
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primary,
-                                                  letterSpacing: 0.0,
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                          ),
-                                        ].divide(SizedBox(height: 8.0)),
-                                      ),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                color: FlutterFlowTheme.of(context).secondary,
+                                borderRadius: BorderRadius.circular(20.0),
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(16.0),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  mainAxisAlignment:
+                                      (FFMainAxisAlignment.start).flutterValue,
+                                  crossAxisAlignment:
+                                      (FFCrossAxisAlignment.center)
+                                          .flutterValue,
+                                  textBaseline: TextBaseline.alphabetic,
+                                  children: [
+                                    Icon(
+                                      Icons.sports_soccer,
+                                      color:
+                                          FlutterFlowTheme.of(context).primary,
+                                      size: 24.0,
                                     ),
-                                  ),
-                                  if (functions.esAdmin(valueOrDefault(
-                                      currentUserDocument?.rol, '')))
-                                    AuthUserStreamWidget(
-                                      builder: (context) => InkWell(
-                                        splashColor: Colors.transparent,
-                                        focusColor: Colors.transparent,
-                                        hoverColor: Colors.transparent,
-                                        highlightColor: Colors.transparent,
-                                        onTap: () async {
-                                          await listaEquiposPartidosRecord
-                                              .reference
-                                              .update(createPartidosRecordData(
-                                            estado: 'finalizado',
-                                          ));
-                                        },
-                                        child: Icon(
-                                          Icons.check_circle,
-                                          color: FlutterFlowTheme.of(context)
-                                              .primary,
-                                          size: 24.0,
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            20.0, 0.0, 0.0, 0.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          mainAxisAlignment:
+                                              (FFMainAxisAlignment.start)
+                                                  .flutterValue,
+                                          crossAxisAlignment:
+                                              (FFCrossAxisAlignment.start)
+                                                  .flutterValue,
+                                          textBaseline: TextBaseline.alphabetic,
+                                          children: [
+                                            Text(
+                                              listaPartidosPartidosRecord
+                                                          .estado ==
+                                                      'finalizado'
+                                                  ? functions.formatoMarcador(
+                                                      listaPartidosPartidosRecord
+                                                          .golesLocal,
+                                                      listaPartidosPartidosRecord
+                                                          .golesVisita)
+                                                  : functions.etiquetaEstado(
+                                                      listaPartidosPartidosRecord
+                                                          .estado),
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .titleMedium
+                                                  .override(
+                                                    font:
+                                                        GoogleFonts.interTight(
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .titleMedium
+                                                              .fontStyle,
+                                                    ),
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primary,
+                                                    letterSpacing: 0.0,
+                                                    fontWeight:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleMedium
+                                                            .fontWeight,
+                                                    fontStyle:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .titleMedium
+                                                            .fontStyle,
+                                                  ),
+                                            ),
+                                            InkWell(
+                                              splashColor: Colors.transparent,
+                                              focusColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
+                                              onTap: () async {
+                                                context.pushNamed(
+                                                  DetallesEquiposWidget
+                                                      .routeName,
+                                                  queryParameters: {
+                                                    'equipoRef': serializeParam(
+                                                      listaPartidosPartidosRecord
+                                                          .equipoLocalRef,
+                                                      ParamType
+                                                          .DocumentReference,
+                                                    ),
+                                                  }.withoutNulls,
+                                                );
+                                              },
+                                              child: Text(
+                                                FFLocalizations.of(context)
+                                                    .getText(
+                                                  'i6489fy7' /* Equipo local */,
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                            InkWell(
+                                              splashColor: Colors.transparent,
+                                              focusColor: Colors.transparent,
+                                              hoverColor: Colors.transparent,
+                                              highlightColor:
+                                                  Colors.transparent,
+                                              onTap: () async {
+                                                if (listaPartidosPartidosRecord
+                                                        .equipoVisitaRef !=
+                                                    null) {
+                                                  context.pushNamed(
+                                                    DetallesEquiposWidget
+                                                        .routeName,
+                                                    queryParameters: {
+                                                      'equipoRef':
+                                                          serializeParam(
+                                                        listaPartidosPartidosRecord
+                                                            .equipoVisitaRef,
+                                                        ParamType
+                                                            .DocumentReference,
+                                                      ),
+                                                    }.withoutNulls,
+                                                  );
+                                                } else {
+                                                  ScaffoldMessenger.of(context)
+                                                      .showSnackBar(
+                                                    SnackBar(
+                                                      content: Text(
+                                                        'Este partido todavía no tiene un rival asignado.',
+                                                        style: TextStyle(),
+                                                      ),
+                                                      duration: Duration(
+                                                          milliseconds: 4000),
+                                                    ),
+                                                  );
+                                                }
+                                              },
+                                              child: Text(
+                                                listaPartidosPartidosRecord
+                                                            .equipoVisitaRef !=
+                                                        null
+                                                    ? 'Equipo visitante'
+                                                    : 'Rival por definir',
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      font: GoogleFonts.inter(
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primary,
+                                                      letterSpacing: 0.0,
+                                                      fontWeight:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontWeight,
+                                                      fontStyle:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMedium
+                                                              .fontStyle,
+                                                    ),
+                                              ),
+                                            ),
+                                            Text(
+                                              '${functions.fechaCorta(listaPartidosPartidosRecord.fecha)} · ${listaPartidosPartidosRecord.hora} · ${functions.etiquetaEstado(listaPartidosPartidosRecord.estado)}',
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        font: GoogleFonts.inter(
+                                                          fontWeight:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontWeight,
+                                                          fontStyle:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMedium
+                                                                  .fontStyle,
+                                                        ),
+                                                        color:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .primary,
+                                                        letterSpacing: 0.0,
+                                                        fontWeight:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontWeight,
+                                                        fontStyle:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMedium
+                                                                .fontStyle,
+                                                      ),
+                                            ),
+                                          ].divide(SizedBox(height: 8.0)),
                                         ),
                                       ),
                                     ),
-                                ].divide(SizedBox(width: 12.0)),
+                                    if (functions.esAdmin(valueOrDefault(
+                                        currentUserDocument?.rol, '')))
+                                      AuthUserStreamWidget(
+                                        builder: (context) => InkWell(
+                                          splashColor: Colors.transparent,
+                                          focusColor: Colors.transparent,
+                                          hoverColor: Colors.transparent,
+                                          highlightColor: Colors.transparent,
+                                          onTap: () async {
+                                            await listaPartidosPartidosRecord
+                                                .reference
+                                                .update(
+                                                    createPartidosRecordData(
+                                              estado: 'finalizado',
+                                            ));
+                                            safeSetState(() => _model
+                                                    .firestoreRequestCompleter =
+                                                null);
+                                          },
+                                          child: Icon(
+                                            Icons.check_circle,
+                                            color: FlutterFlowTheme.of(context)
+                                                .primary,
+                                            size: 24.0,
+                                          ),
+                                        ),
+                                      ),
+                                  ].divide(SizedBox(width: 12.0)),
+                                ),
                               ),
                             ),
                           );

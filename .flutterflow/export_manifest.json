@@ -9,7 +9,7 @@
     "mode": "export",
     "format": true
   },
-  "exported_at": "2026-12-10T03:29:37.999274Z",
+  "exported_at": "2026-12-10T04:08:12.679412Z",
   "files": [
     ".flutterflow/export_manifest.json",
     "README.md",
@@ -123,6 +123,10 @@
     "lib/backend/schema/index.dart",
     "lib/backend/schema/partidos_record.dart",
     "lib/backend/schema/reservas_record.dart",
+    "lib/backend/schema/structs/clima_naranjo_current_weather_struct.dart",
+    "lib/backend/schema/structs/clima_naranjo_current_weather_units_struct.dart",
+    "lib/backend/schema/structs/clima_naranjo_struct.dart",
+    "lib/backend/schema/structs/index.dart",
     "lib/backend/schema/users_record.dart",
     "lib/backend/schema/util/firestore_util.dart",
     "lib/backend/schema/util/schema_util.dart",
@@ -264,6 +268,42 @@
       ],
       "related_files": [
         "lib/custom_code/widgets/index.dart"
+      ]
+    },
+    {
+      "type": "data_struct",
+      "key": "0c81s8b0",
+      "name": "ClimaNaranjoCurrentWeather",
+      "primary_files": [
+        "lib/backend/schema/structs/clima_naranjo_current_weather_struct.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/structs/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "data_struct",
+      "key": "13duwwnx",
+      "name": "ClimaNaranjoCurrentWeatherUnits",
+      "primary_files": [
+        "lib/backend/schema/structs/clima_naranjo_current_weather_units_struct.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/structs/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "data_struct",
+      "key": "gq922kzg",
+      "name": "ClimaNaranjo",
+      "primary_files": [
+        "lib/backend/schema/structs/clima_naranjo_struct.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/structs/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
       ]
     },
     {
