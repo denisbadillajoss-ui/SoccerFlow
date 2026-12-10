@@ -453,16 +453,20 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                             _model.correoTextController?.text =
                                                 _model.correoObjetivo!;
                                           });
-                                          safeSetState(() {
-                                            _model.nombreTextController?.text =
-                                                _model
-                                                    .perfilSesion!.displayName;
-                                          });
-                                          safeSetState(() {
-                                            _model.numeroTextController?.text =
-                                                _model
-                                                    .perfilSesion!.phoneNumber;
-                                          });
+                                          if (_model.perfilSesion != null) {
+                                            safeSetState(() {
+                                              _model.nombreTextController
+                                                      ?.text =
+                                                  _model.perfilSesion!
+                                                      .displayName;
+                                            });
+                                            safeSetState(() {
+                                              _model.numeroTextController
+                                                      ?.text =
+                                                  _model.perfilSesion!
+                                                      .phoneNumber;
+                                            });
+                                          }
                                           _model.recuperarPerfil =
                                               !(_model.perfilSesion != null);
                                           safeSetState(() {});
