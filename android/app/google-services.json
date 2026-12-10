@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "195979373239",
+    "project_id": "soccerflow",
+    "storage_bucket": "soccerflow.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:195979373239:android:54f786ff5bcf249a1a7b32",
+        "android_client_info": {
+          "package_name": "com.soccerflow.soccerflow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKmcH4Q_LbPwHrVclp4Hxo241Qb-16wqw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

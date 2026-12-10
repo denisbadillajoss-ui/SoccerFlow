@@ -1,0 +1,47 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+coverage/
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+# IDE and machine configuration
+.idea/
+.vscode/
+*.iml
+android/local.properties
+android/key.properties
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+macos/Flutter/ephemeral/
+windows/flutter/ephemeral/
+linux/flutter/ephemeral/
+# Signing, private credentials and agent sessions
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+.env
+.env.*
+!.env.example
+*service-account*.json
+*service_account*.json
+*-firebase-adminsdk-*.json
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.fft/
+.codex/
+.mcp.json
+# Keep Firebase client configurations and the public export manifest.

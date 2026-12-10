@@ -1,0 +1,482 @@
+{
+  "schema_version": 1,
+  "project": {
+    "id": "soccer-flow-2micvr",
+    "name": "Soccer Flow",
+    "directory": "soccer_flow"
+  },
+  "build": {
+    "mode": "export",
+    "format": true
+  },
+  "exported_at": "2026-12-10T03:29:37.999274Z",
+  "files": [
+    ".flutterflow/export_manifest.json",
+    "README.md",
+    "analysis_options.yaml",
+    "android/.gitignore",
+    "android/app/build.gradle",
+    "android/app/google-services.json",
+    "android/app/proguard-rules.pro",
+    "android/app/src/debug/AndroidManifest.xml",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/app/src/main/kotlin/com/example/my_project/MainActivity.kt",
+    "android/app/src/main/res/drawable/launch_background.xml",
+    "android/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+    "android/app/src/main/res/mipmap-mdpi/ic_launcher.png",
+    "android/app/src/main/res/mipmap-xhdpi/ic_launcher.png",
+    "android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png",
+    "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+    "android/app/src/main/res/values-night-v31/styles.xml",
+    "android/app/src/main/res/values-night/styles.xml",
+    "android/app/src/main/res/values-v31/styles.xml",
+    "android/app/src/main/res/values/strings.xml",
+    "android/app/src/main/res/values/styles.xml",
+    "android/app/src/profile/AndroidManifest.xml",
+    "android/build.gradle",
+    "android/gradle.properties",
+    "android/gradle/wrapper/gradle-wrapper.properties",
+    "android/settings.gradle",
+    "assets/audios/favicon.png",
+    "assets/fonts/favicon.png",
+    "assets/images/favicon.png",
+    "assets/jsons/favicon.png",
+    "assets/pdfs/favicon.png",
+    "assets/rive_animations/favicon.png",
+    "assets/videos/favicon.png",
+    "firebase/firebase.json",
+    "firebase/firestore.indexes.json",
+    "firebase/firestore.rules",
+    "firebase/functions/api_manager.js",
+    "firebase/functions/index.js",
+    "firebase/functions/package.json",
+    "firebase/storage.rules",
+    "ios/.gitignore",
+    "ios/Flutter/AppFrameworkInfo.plist",
+    "ios/Flutter/Debug.xcconfig",
+    "ios/Flutter/Release.xcconfig",
+    "ios/ImageNotification/Info.plist",
+    "ios/ImageNotification/NotificationService.swift",
+    "ios/Podfile",
+    "ios/Runner.xcodeproj/project.pbxproj",
+    "ios/Runner.xcodeproj/project.xcworkspace/contents.xcworkspacedata",
+    "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "ios/Runner.xcodeproj/project.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+    "ios/Runner.xcodeproj/xcshareddata/xcschemes/Runner.xcscheme",
+    "ios/Runner.xcworkspace/contents.xcworkspacedata",
+    "ios/Runner.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist",
+    "ios/Runner.xcworkspace/xcshareddata/WorkspaceSettings.xcsettings",
+    "ios/Runner/AppDelegate.swift",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Contents.json",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-1024x1024@1x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@1x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@2x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-20x20@3x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@1x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@2x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-29x29@3x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@1x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@2x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-40x40@3x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@2x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-60x60@3x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@1x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-76x76@2x.png",
+    "ios/Runner/Assets.xcassets/AppIcon.appiconset/Icon-App-83.5x83.5@2x.png",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/Contents.json",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage.png",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@2x.png",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/LaunchImage@3x.png",
+    "ios/Runner/Assets.xcassets/LaunchImage.imageset/README.md",
+    "ios/Runner/Base.lproj/LaunchScreen.storyboard",
+    "ios/Runner/Base.lproj/Main.storyboard",
+    "ios/Runner/GoogleService-Info.plist",
+    "ios/Runner/Info.plist",
+    "ios/Runner/PrivacyInfo.xcprivacy",
+    "ios/Runner/Runner-Bridging-Header.h",
+    "ios/Runner/Runner.entitlements",
+    "ios/Runner/en.lproj/InfoPlist.strings",
+    "ios/Runner/es.lproj/InfoPlist.strings",
+    "lib/app_state.dart",
+    "lib/auth/auth_manager.dart",
+    "lib/auth/base_auth_user_provider.dart",
+    "lib/auth/firebase_auth/anonymous_auth.dart",
+    "lib/auth/firebase_auth/apple_auth.dart",
+    "lib/auth/firebase_auth/auth_util.dart",
+    "lib/auth/firebase_auth/email_auth.dart",
+    "lib/auth/firebase_auth/firebase_auth_manager.dart",
+    "lib/auth/firebase_auth/firebase_user_provider.dart",
+    "lib/auth/firebase_auth/github_auth.dart",
+    "lib/auth/firebase_auth/google_auth.dart",
+    "lib/auth/firebase_auth/jwt_token_auth.dart",
+    "lib/auth/firebase_auth/pending_email_change.dart",
+    "lib/backend/api_requests/api_calls.dart",
+    "lib/backend/api_requests/api_manager.dart",
+    "lib/backend/api_requests/browser_client_stub.dart",
+    "lib/backend/api_requests/get_streamed_response.dart",
+    "lib/backend/backend.dart",
+    "lib/backend/firebase/firebase_config.dart",
+    "lib/backend/firebase_storage/storage.dart",
+    "lib/backend/schema/canchas_record.dart",
+    "lib/backend/schema/equipos_record.dart",
+    "lib/backend/schema/galeria_record.dart",
+    "lib/backend/schema/index.dart",
+    "lib/backend/schema/partidos_record.dart",
+    "lib/backend/schema/reservas_record.dart",
+    "lib/backend/schema/users_record.dart",
+    "lib/backend/schema/util/firestore_util.dart",
+    "lib/backend/schema/util/schema_util.dart",
+    "lib/custom_code/actions/copiar_codigo.dart",
+    "lib/custom_code/actions/index.dart",
+    "lib/custom_code/functions/codigo_qr_reserva.dart",
+    "lib/custom_code/functions/es_admin.dart",
+    "lib/custom_code/functions/etiqueta_estado.dart",
+    "lib/custom_code/functions/fecha_corta.dart",
+    "lib/custom_code/functions/formato_marcador.dart",
+    "lib/custom_code/widgets/index.dart",
+    "lib/custom_code/widgets/qr_reserva.dart",
+    "lib/flutter_flow/custom_functions.dart",
+    "lib/flutter_flow/ff_builtin_enums.dart",
+    "lib/flutter_flow/flutter_flow_drop_down.dart",
+    "lib/flutter_flow/flutter_flow_icon_button.dart",
+    "lib/flutter_flow/flutter_flow_language_selector.dart",
+    "lib/flutter_flow/flutter_flow_model.dart",
+    "lib/flutter_flow/flutter_flow_theme.dart",
+    "lib/flutter_flow/flutter_flow_util.dart",
+    "lib/flutter_flow/flutter_flow_widgets.dart",
+    "lib/flutter_flow/form_field_controller.dart",
+    "lib/flutter_flow/internationalization.dart",
+    "lib/flutter_flow/lat_lng.dart",
+    "lib/flutter_flow/nav/nav.dart",
+    "lib/flutter_flow/nav/serialization_util.dart",
+    "lib/flutter_flow/place.dart",
+    "lib/flutter_flow/upload_data.dart",
+    "lib/flutter_flow/uploaded_file.dart",
+    "lib/index.dart",
+    "lib/main.dart",
+    "lib/pages/canchas/canchas_model.dart",
+    "lib/pages/canchas/canchas_widget.dart",
+    "lib/pages/crearequipo/crearequipo_model.dart",
+    "lib/pages/crearequipo/crearequipo_widget.dart",
+    "lib/pages/detalles_equipos/detalles_equipos_model.dart",
+    "lib/pages/detalles_equipos/detalles_equipos_widget.dart",
+    "lib/pages/equipos/equipos_model.dart",
+    "lib/pages/equipos/equipos_widget.dart",
+    "lib/pages/galeria/galeria_model.dart",
+    "lib/pages/galeria/galeria_widget.dart",
+    "lib/pages/home_page/home_page_model.dart",
+    "lib/pages/home_page/home_page_widget.dart",
+    "lib/pages/login/login_model.dart",
+    "lib/pages/login/login_widget.dart",
+    "lib/pages/mi_equipo/mi_equipo_model.dart",
+    "lib/pages/mi_equipo/mi_equipo_widget.dart",
+    "lib/pages/nav_bar_soccer/nav_bar_soccer_model.dart",
+    "lib/pages/nav_bar_soccer/nav_bar_soccer_widget.dart",
+    "lib/pages/partidos/partidos_model.dart",
+    "lib/pages/partidos/partidos_widget.dart",
+    "lib/pages/registro/registro_model.dart",
+    "lib/pages/registro/registro_widget.dart",
+    "lib/pages/reservacancha/reservacancha_model.dart",
+    "lib/pages/reservacancha/reservacancha_widget.dart",
+    "pubspec.yaml",
+    "test/widget_test.dart",
+    "web/favicon.png",
+    "web/flutter_bootstrap.js",
+    "web/icons/Icon-192.png",
+    "web/icons/Icon-512.png",
+    "web/index.html"
+  ],
+  "entities": [
+    {
+      "type": "api_call",
+      "key": "k9izr",
+      "name": "climaNaranjo",
+      "primary_files": [
+        "lib/backend/api_requests/api_calls.dart"
+      ]
+    },
+    {
+      "type": "component",
+      "key": "Container_ki8pzb9k",
+      "name": "NavBarSoccer",
+      "primary_files": [
+        "lib/pages/nav_bar_soccer/nav_bar_soccer_model.dart",
+        "lib/pages/nav_bar_soccer/nav_bar_soccer_widget.dart"
+      ]
+    },
+    {
+      "type": "custom_action",
+      "key": "vtcw4",
+      "name": "copiarCodigo",
+      "primary_files": [
+        "lib/custom_code/actions/copiar_codigo.dart"
+      ],
+      "related_files": [
+        "lib/custom_code/actions/index.dart"
+      ]
+    },
+    {
+      "type": "custom_function",
+      "key": "hr59c",
+      "name": "formatoMarcador",
+      "primary_files": [
+        "lib/flutter_flow/custom_functions.dart"
+      ]
+    },
+    {
+      "type": "custom_function",
+      "key": "jmz28",
+      "name": "codigoQrReserva",
+      "primary_files": [
+        "lib/flutter_flow/custom_functions.dart"
+      ]
+    },
+    {
+      "type": "custom_function",
+      "key": "lch7e",
+      "name": "esAdmin",
+      "primary_files": [
+        "lib/flutter_flow/custom_functions.dart"
+      ]
+    },
+    {
+      "type": "custom_function",
+      "key": "xbpjw",
+      "name": "etiquetaEstado",
+      "primary_files": [
+        "lib/flutter_flow/custom_functions.dart"
+      ]
+    },
+    {
+      "type": "custom_function",
+      "key": "ydobv",
+      "name": "fechaCorta",
+      "primary_files": [
+        "lib/flutter_flow/custom_functions.dart"
+      ]
+    },
+    {
+      "type": "custom_widget",
+      "key": "ho8b6",
+      "name": "QrReserva",
+      "primary_files": [
+        "lib/custom_code/widgets/qr_reserva.dart"
+      ],
+      "related_files": [
+        "lib/custom_code/widgets/index.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "0q1ufmn8",
+      "name": "galeria",
+      "primary_files": [
+        "lib/backend/schema/galeria_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "at2ap7h6",
+      "name": "users",
+      "primary_files": [
+        "lib/backend/schema/users_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "na8s5gz7",
+      "name": "canchas",
+      "primary_files": [
+        "lib/backend/schema/canchas_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "tmwa485e",
+      "name": "equipos",
+      "primary_files": [
+        "lib/backend/schema/equipos_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "w0rq0zk8",
+      "name": "reservas",
+      "primary_files": [
+        "lib/backend/schema/reservas_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "firestore_collection",
+      "key": "zkhs7ptv",
+      "name": "partidos",
+      "primary_files": [
+        "lib/backend/schema/partidos_record.dart"
+      ],
+      "related_files": [
+        "lib/backend/schema/index.dart",
+        "lib/backend/schema/util/schema_util.dart"
+      ]
+    },
+    {
+      "type": "global",
+      "key": "app_state",
+      "name": "app_state",
+      "primary_files": [
+        "lib/app_state.dart"
+      ]
+    },
+    {
+      "type": "global",
+      "key": "index",
+      "name": "index.dart",
+      "primary_files": [
+        "lib/index.dart"
+      ]
+    },
+    {
+      "type": "global",
+      "key": "main",
+      "name": "main.dart",
+      "primary_files": [
+        "lib/main.dart"
+      ]
+    },
+    {
+      "type": "global",
+      "key": "routing",
+      "name": "routing",
+      "primary_files": [
+        "lib/flutter_flow/nav/nav.dart",
+        "lib/flutter_flow/nav/serialization_util.dart"
+      ]
+    },
+    {
+      "type": "global",
+      "key": "theme",
+      "name": "theme",
+      "primary_files": [
+        "lib/flutter_flow/flutter_flow_theme.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_1waijtxq",
+      "name": "Galeria",
+      "primary_files": [
+        "lib/pages/galeria/galeria_model.dart",
+        "lib/pages/galeria/galeria_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_d96ebfi3",
+      "name": "Equipos",
+      "primary_files": [
+        "lib/pages/equipos/equipos_model.dart",
+        "lib/pages/equipos/equipos_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_hw92il67",
+      "name": "HomePage",
+      "primary_files": [
+        "lib/pages/home_page/home_page_model.dart",
+        "lib/pages/home_page/home_page_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_i9ep1t6h",
+      "name": "reservacancha",
+      "primary_files": [
+        "lib/pages/reservacancha/reservacancha_model.dart",
+        "lib/pages/reservacancha/reservacancha_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_mwa57wd6",
+      "name": "Partidos",
+      "primary_files": [
+        "lib/pages/partidos/partidos_model.dart",
+        "lib/pages/partidos/partidos_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_o0yho67n",
+      "name": "crearequipo",
+      "primary_files": [
+        "lib/pages/crearequipo/crearequipo_model.dart",
+        "lib/pages/crearequipo/crearequipo_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_pa9rgd5l",
+      "name": "MiEquipo",
+      "primary_files": [
+        "lib/pages/mi_equipo/mi_equipo_model.dart",
+        "lib/pages/mi_equipo/mi_equipo_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_qrbjj1qx",
+      "name": "DetallesEquipos",
+      "primary_files": [
+        "lib/pages/detalles_equipos/detalles_equipos_model.dart",
+        "lib/pages/detalles_equipos/detalles_equipos_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_uc7gc0mv",
+      "name": "Registro",
+      "primary_files": [
+        "lib/pages/registro/registro_model.dart",
+        "lib/pages/registro/registro_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_wa6s1odu",
+      "name": "Login",
+      "primary_files": [
+        "lib/pages/login/login_model.dart",
+        "lib/pages/login/login_widget.dart"
+      ]
+    },
+    {
+      "type": "page",
+      "key": "Scaffold_wdppld8y",
+      "name": "Canchas",
+      "primary_files": [
+        "lib/pages/canchas/canchas_model.dart",
+        "lib/pages/canchas/canchas_widget.dart"
+      ]
+    }
+  ]
+}
