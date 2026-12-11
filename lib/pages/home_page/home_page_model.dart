@@ -7,6 +7,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/pages/nav_bar_soccer/nav_bar_soccer_widget.dart';
 import 'dart:ui';
+import '/backend/schema/structs/index.dart';
 import '/index.dart';
 import 'home_page_widget.dart' show HomePageWidget;
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -18,6 +19,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 
 class HomePageModel extends FlutterFlowModel<HomePageWidget> {
+  ///  Local state fields for this page.
+
+  String? estadoClima = 'Consultando el clima…';
+
   ///  State fields for stateful widgets in this page.
 
   // Stores action output result for [Firestore Query - Query a collection] action in HomePage widget.
@@ -125,6 +130,39 @@ class HomePageModel extends FlutterFlowModel<HomePageWidget> {
       }
     } else {
       context.pushNamed(RegistroWidget.routeName);
+    }
+  }
+
+  Future cargarClima(BuildContext context) async {
+    ApiCallResponse? respuestaClima;
+
+    estadoClima = 'Consultando el clima…';
+    updatePage(() {});
+    respuestaClima = await ClimaNaranjoCall.call();
+
+    if ((respuestaClima?.succeeded ?? true)) {
+      if ((ClimaNaranjoStruct.maybeFromMap((respuestaClima?.jsonBody ?? ''))
+                      ?.currentWeather
+                      ?.time !=
+                  null &&
+              ClimaNaranjoStruct.maybeFromMap((respuestaClima?.jsonBody ?? ''))
+                      ?.currentWeather
+                      ?.time !=
+                  '') &&
+          (ClimaNaranjoStruct.maybeFromMap((respuestaClima?.jsonBody ?? ''))
+                  ?.currentWeather
+                  ?.temperature !=
+              null)) {
+        estadoClima =
+            'Clima en Naranjo: ${ClimaNaranjoStruct.maybeFromMap((respuestaClima?.jsonBody ?? ''))?.currentWeather?.temperature?.toString()} °C';
+        updatePage(() {});
+      } else {
+        estadoClima = 'Clima no disponible. Tocá para reintentar.';
+        updatePage(() {});
+      }
+    } else {
+      estadoClima = 'Clima no disponible. Tocá para reintentar.';
+      updatePage(() {});
     }
   }
 }

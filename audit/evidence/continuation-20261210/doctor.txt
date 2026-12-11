@@ -1,0 +1,44 @@
+[!] Flutter (Channel [user-branch], 3.47.8, on Microsoft Windows [Version 10.0.26300.10248], locale en-US) [931ms]
+    ! Flutter version 3.47.8 on channel [user-branch] at C:\Users\Admin\AppData\Roaming\FlutterFlow\flutterflow\flutter
+      Currently on an unknown channel. Run `flutter channel` to switch to an official channel.
+      If that doesn't fix the issue, try deleting the 'bin/cache/flutter.version.json' file in your Flutter SDK directory and then reinstall Flutter by following instructions at https://flutter.dev/setup.
+    • Upstream repository https://github.com/flutter/flutter.git
+    • Framework revision 737ba8f885 (7 weeks ago), 2026-10-22 21:37:31 -0700
+    • Engine revision cf636b1dfb
+    • Dart version 3.13.7
+    • DevTools version 2.60.0
+    • Feature flags: enable-web, enable-linux-desktop, enable-macos-desktop, enable-windows-desktop, enable-android, enable-ios, cli-animations, enable-native-assets, enable-record-use, enable-swift-package-manager, omit-legacy-version-file, enable-lldb-debugging, no-enable-uiscene-migration, enable-riscv64
+    • If those were intentional, you can disregard the above warnings; however it is recommended to use "git" directly to perform update checks and upgrades.
+
+[√] Windows Version (Windows 11 or higher, 26H2, 2009) [2.9s]
+
+[X] Android toolchain - develop for Android devices [459ms]
+    X Unable to locate Android SDK.
+      Install Android Studio from: https://developer.android.com/studio/index.html
+      On first launch it will assist you in installing the Android SDK components.
+      (or visit https://flutter.dev/to/windows-android-setup for detailed instructions).
+      If the Android SDK has been installed to a custom location, please use
+      `flutter config --android-sdk` to update to that location.
+
+
+[√] Chrome - develop for the web [421ms]
+    • Chrome at C:\Program Files\Google\Chrome\Application\chrome.exe
+
+[!] Visual Studio - develop Windows apps (SQL Server Management Studio 22 22.11.3) [419ms]
+    • Visual Studio at C:\Program Files\Microsoft SQL Server Management Studio 22\Release
+    • SQL Server Management Studio 22 version 22.11.12328.437
+    X Visual Studio is missing necessary components. Please re-run the Visual Studio installer for the "Desktop development with C++" workload, and include these components:
+        MSVC v142 - VS 2019 C++ x64/x86 build tools
+         - If there are multiple build tool versions available, install the latest
+        C++ CMake tools for Windows
+        Windows 10 SDK
+
+[√] Connected device (3 available) [258ms]
+    • Windows (desktop) • windows • windows-x64    • Microsoft Windows [Version 10.0.26300.10248]
+    • Chrome (web)      • chrome  • web-javascript • Google Chrome 158.0.8127.108
+    • Edge (web)        • edge    • web-javascript • Microsoft Edge 158.0.4370.61
+
+[√] Network resources [621ms]
+    • All expected network resources are available.
+
+! Doctor found issues in 3 categories.

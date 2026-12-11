@@ -1,0 +1,128 @@
+✖ new user can read own missing profile before Create User Document (1631.1549ms)
+✔ owner can create and read profile with matching UID (240.7194ms)
+✖ user cannot promote own role to admin (31.9312ms)
+✖ account creation can initialize jugador once without granting role escalation (53.6358ms)
+✔ user can complete own name and phone without changing identity (21.1921ms)
+✔ cannot read another user private profile (31.0091ms)
+✖ owner can update same team document (47.2215ms)
+✖ regular user cannot create official matches (26.9164ms)
+✖ regular user cannot delete gallery images (23.3594ms)
+✔ reservation writes remain blocked while exclusivity is unimplemented (14.9818ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 4
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2272.1327
+
+✖ failing tests:
+
+test at audit\firestore_rules.test.mjs:26:1
+✖ new user can read own missing profile before Create User Document (1631.1549ms)
+  AssertionError [ERR_ASSERTION]: Missing own profile must be readable as not found, not permission denied
+  
+  403 !== 404
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:28:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:38:1
+✖ user cannot promote own role to admin (31.9312ms)
+  AssertionError [ERR_ASSERTION]: Profile permissions must protect privileged fields
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:40:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:43:1
+✖ account creation can initialize jugador once without granting role escalation (53.6358ms)
+  AssertionError [ERR_ASSERTION]: Initialization must never allow promotion to admin
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:48:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:61:1
+✖ owner can update same team document (47.2215ms)
+  AssertionError [ERR_ASSERTION]: Owner update is part of the existing edit flow
+  
+  403 !== 200
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:66:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 403,
+    expected: 200,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:68:1
+✖ regular user cannot create official matches (26.9164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:72:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at audit\firestore_rules.test.mjs:74:1
+✖ regular user cannot delete gallery images (23.3594ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 403
+  
+      at TestContext.<anonymous> (file:///C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/audit/firestore_rules.test.mjs:77:9)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 403,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

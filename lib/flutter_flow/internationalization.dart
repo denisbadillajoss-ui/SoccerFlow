@@ -535,12 +535,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Matches',
     },
     'a5hsea6g': {
-      'es': 'Agenda no disponible',
+      'es': 'Consultar la agenda del equipo',
       'en': 'Schedule not available',
     },
     'movf80xe': {
-      'es':
-          'La agenda de este equipo no está habilitada. Podés seguir consultando sus datos o volver a Equipos.',
+      'es': 'Tocá la agenda para ver los partidos de este equipo.',
       'en':
           'This team\'s schedule is not enabled. You can continue viewing their information or return to Teams.',
     },
@@ -612,9 +611,13 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'wpz7tgmt': {
       'es':
-          'Si la lista no carga, revisá tu conexión o permisos y tocá la lupa para reintentar.',
+          'Si la lista no carga, revisá tu conexión o permisos y tocá actualizar para reintentar.',
       'en':
           'If the list doesn\'t load, check your connection or permissions and tap the magnifying glass to try again.',
+    },
+    'i6489fy7': {
+      'es': 'Equipo local',
+      'en': '',
     },
     'rdwtnbr5': {
       'es': 'Ver galería',
@@ -633,7 +636,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'vk15w1jn': {
       'es':
-          'Si la lista no carga, revisá tu conexión o permisos y tocá la lupa para reintentar.',
+          'Si la lista no carga, revisá tu conexión o permisos y tocá actualizar para reintentar.',
       'en':
           'If the list doesn\'t load, check your connection or permissions and tap the magnifying glass to try again.',
     },

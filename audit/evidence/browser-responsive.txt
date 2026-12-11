@@ -1,0 +1,151 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Login 320x568 no rendering exceptions
+00:03 +1: Login 360x640 no rendering exceptions
+00:05 +2: Login 375x667 no rendering exceptions
+00:07 +3: Login 390x844 no rendering exceptions
+00:08 +4: Login 393x852 no rendering exceptions
+00:10 +5: Login 412x915 no rendering exceptions
+00:12 +6: Login 430x932 no rendering exceptions
+00:14 +7: Login 768x1024 no rendering exceptions
+00:15 +8: Registro 320x568 no rendering exceptions
+00:17 +9: Registro 360x640 no rendering exceptions
+00:19 +10: Registro 375x667 no rendering exceptions
+00:21 +11: Registro 390x844 no rendering exceptions
+00:23 +12: Registro 393x852 no rendering exceptions
+00:24 +13: Registro 412x915 no rendering exceptions
+00:26 +14: Registro 430x932 no rendering exceptions
+00:28 +15: Registro 768x1024 no rendering exceptions
+00:30 +16: HomePage 320x568 no rendering exceptions
+00:32 +17: HomePage 360x640 no rendering exceptions
+00:33 +18: HomePage 375x667 no rendering exceptions
+00:35 +19: HomePage 390x844 no rendering exceptions
+00:37 +20: HomePage 393x852 no rendering exceptions
+00:38 +21: HomePage 412x915 no rendering exceptions
+00:40 +22: HomePage 430x932 no rendering exceptions
+00:42 +23: HomePage 768x1024 no rendering exceptions
+00:43 +24: MiEquipo 320x568 no rendering exceptions
+00:45 +25: MiEquipo 360x640 no rendering exceptions
+00:47 +26: MiEquipo 375x667 no rendering exceptions
+00:49 +27: MiEquipo 390x844 no rendering exceptions
+00:51 +28: MiEquipo 393x852 no rendering exceptions
+00:53 +29: MiEquipo 412x915 no rendering exceptions
+00:55 +30: MiEquipo 430x932 no rendering exceptions
+00:57 +31: MiEquipo 768x1024 no rendering exceptions
+00:58 +32: Equipos 320x568 no rendering exceptions
+01:00 +33: Equipos 360x640 no rendering exceptions
+01:02 +34: Equipos 375x667 no rendering exceptions
+01:04 +35: Equipos 390x844 no rendering exceptions
+01:06 +36: Equipos 393x852 no rendering exceptions
+01:07 +37: Equipos 412x915 no rendering exceptions
+01:09 +38: Equipos 430x932 no rendering exceptions
+01:11 +39: Equipos 768x1024 no rendering exceptions
+01:13 +40: DetallesEquipos 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:14 +41: DetallesEquipos 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:16 +42: DetallesEquipos 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:18 +43: DetallesEquipos 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:19 +44: DetallesEquipos 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:21 +45: DetallesEquipos 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:23 +46: DetallesEquipos 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:25 +47: DetallesEquipos 768x1024 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:26 +48: crearequipo 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:28 +49: crearequipo 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:30 +50: crearequipo 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:32 +51: crearequipo 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:34 +52: crearequipo 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:36 +53: crearequipo 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:38 +54: crearequipo 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:40 +55: crearequipo 768x1024 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:42 +56: Canchas 320x568 no rendering exceptions
+01:44 +57: Canchas 360x640 no rendering exceptions
+01:46 +58: Canchas 375x667 no rendering exceptions
+01:48 +59: Canchas 390x844 no rendering exceptions
+01:50 +60: Canchas 393x852 no rendering exceptions
+01:51 +61: Canchas 412x915 no rendering exceptions
+01:53 +62: Canchas 430x932 no rendering exceptions
+01:55 +63: Canchas 768x1024 no rendering exceptions
+01:57 +64: reservacancha 320x568 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+01:58 +65: reservacancha 360x640 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:00 +66: reservacancha 375x667 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:02 +67: reservacancha 390x844 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:03 +68: reservacancha 393x852 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:05 +69: reservacancha 412x915 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:07 +70: reservacancha 430x932 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:08 +71: reservacancha 768x1024 no rendering exceptions
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:10 +72: Partidos 320x568 no rendering exceptions
+02:12 +73: Partidos 360x640 no rendering exceptions
+02:14 +74: Partidos 375x667 no rendering exceptions
+02:15 +75: Partidos 390x844 no rendering exceptions
+02:17 +76: Partidos 393x852 no rendering exceptions
+02:19 +77: Partidos 412x915 no rendering exceptions
+02:21 +78: Partidos 430x932 no rendering exceptions
+02:23 +79: Partidos 768x1024 no rendering exceptions
+02:24 +80: Galeria 320x568 no rendering exceptions
+02:26 +81: Galeria 360x640 no rendering exceptions
+02:28 +82: Galeria 375x667 no rendering exceptions
+02:30 +83: Galeria 390x844 no rendering exceptions
+02:31 +84: Galeria 393x852 no rendering exceptions
+02:33 +85: Galeria 412x915 no rendering exceptions
+02:35 +86: Galeria 430x932 no rendering exceptions
+02:36 +87: Galeria 768x1024 no rendering exceptions
+02:38 +88: /login keyboard and 1.5 text scale
+02:40 +89: /registro keyboard and 1.5 text scale
+02:41 +90: /crearEquipo?equipoRef=equipos/audit-team keyboard and 1.5 text scale
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+Error deserializing parameter: Invalid argument(s): A document path must point to a valid document.
+02:43 +91: MiEquipo without team remains navigable
+02:45 +92: (tearDownAll)
+02:45 +92: All tests passed!

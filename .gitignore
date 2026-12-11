@@ -45,3 +45,7 @@ ui-debug.log
 .codex/
 .mcp.json
 # Keep Firebase client configurations and the public export manifest.
+# Blank screenshots captured while diagnosing the test browser are not evidence.
+audit/evidence/browser-*.png
+audit/evidence/verified-console.png
+audit/README.saved.md

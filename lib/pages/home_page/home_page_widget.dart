@@ -1,5 +1,4 @@
 import '/auth/firebase_auth/auth_util.dart';
-import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -37,6 +36,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => HomePageModel());
+    _model.setOnUpdate(onUpdate: () => safeSetState(() {}));
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -61,7 +61,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
         );
 
         context.goNamed(RegistroWidget.routeName);
+
+        return;
       }
+      await _model.cargarClima(context);
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -535,8 +538,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                         Expanded(
                                           child: FFButtonWidget(
                                             onPressed: () async {
-                                              context.pushNamed(
-                                                  PartidosWidget.routeName);
+                                              await _model.abrirMiEquipo(
+                                                context,
+                                                paraPartidos: true,
+                                              );
                                             },
                                             text: FFLocalizations.of(context)
                                                 .getText(
@@ -650,50 +655,20 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                         ),
                                       ].divide(SizedBox(width: 12.0)),
                                     ),
-                                    FutureBuilder<ApiCallResponse>(
-                                      future: ClimaNaranjoCall.call(),
-                                      builder: (context, snapshot) {
-                                        // Customize what your widget looks like when it's loading.
-                                        if (!snapshot.hasData) {
-                                          return Center(
-                                            child: SizedBox(
-                                              width: 50.0,
-                                              height: 50.0,
-                                              child: CircularProgressIndicator(
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                        Color>(
-                                                  FlutterFlowTheme.of(context)
-                                                      .primary,
-                                                ),
-                                              ),
-                                            ),
-                                          );
-                                        }
-                                        final textClimaNaranjoResponse =
-                                            snapshot.data!;
-
-                                        return Text(
-                                          'Clima en Naranjo: ${getJsonField(
-                                            textClimaNaranjoResponse.jsonBody,
-                                            r'''$.current_weather.temperature''',
-                                          ).toString()} °C',
-                                          style: FlutterFlowTheme.of(context)
-                                              .bodyMedium
-                                              .override(
-                                                font: GoogleFonts.inter(
-                                                  fontWeight:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontWeight,
-                                                  fontStyle:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .bodyMedium
-                                                          .fontStyle,
-                                                ),
-                                                letterSpacing: 0.0,
+                                    InkWell(
+                                      splashColor: Colors.transparent,
+                                      focusColor: Colors.transparent,
+                                      hoverColor: Colors.transparent,
+                                      highlightColor: Colors.transparent,
+                                      onTap: () async {
+                                        await _model.cargarClima(context);
+                                      },
+                                      child: Text(
+                                        _model.estadoClima!,
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              font: GoogleFonts.inter(
                                                 fontWeight:
                                                     FlutterFlowTheme.of(context)
                                                         .bodyMedium
@@ -703,8 +678,17 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                         .bodyMedium
                                                         .fontStyle,
                                               ),
-                                        );
-                                      },
+                                              letterSpacing: 0.0,
+                                              fontWeight:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontWeight,
+                                              fontStyle:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .fontStyle,
+                                            ),
+                                      ),
                                     ),
                                   ].divide(SizedBox(height: 16.0)),
                                 ),

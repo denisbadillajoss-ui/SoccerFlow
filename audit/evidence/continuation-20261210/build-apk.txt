@@ -1,0 +1,7 @@
+flutter : [!] No Android SDK found. Try setting the ANDROID_HOME environment variable.
+At line:2 char:1
++ flutter build apk --debug --no-pub *> audit/evidence/continuation-202 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([!] No Android ...nment variable.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

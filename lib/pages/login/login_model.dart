@@ -26,6 +26,8 @@ class LoginModel extends FlutterFlowModel<LoginWidget> {
   TextEditingController? contrasenaTextController;
   late bool contrasenaVisibility;
   String? Function(BuildContext, String?)? contrasenaTextControllerValidator;
+  // Stores action output result for [Auth - Log In] action in Button widget.
+  String? errorAcceso;
 
   @override
   void initState(BuildContext context) {

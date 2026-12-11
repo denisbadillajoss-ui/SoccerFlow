@@ -259,7 +259,13 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           ),
                                     ),
                                     Text(
-                                      'Cuenta: ${currentUserEmail}',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        esText:
+                                            'Hay una sesión activa en este dispositivo.',
+                                        enText:
+                                            'There is an active session on this device.',
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -318,6 +324,10 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                     ),
                                     FFButtonWidget(
                                       onPressed: () async {
+                                        FFAppState().ultimoCodigoReserva = '';
+                                        FFAppState().update(() {});
+                                        _model.recuperarPerfil = false;
+                                        safeSetState(() {});
                                         GoRouter.of(context).prepareAuthEvent();
                                         await authManager.signOut();
                                         GoRouter.of(context)
@@ -400,8 +410,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                       onPressed: () async {
                                         _model.uidObjetivo = currentUserUid;
                                         safeSetState(() {});
-                                        _model.correoObjetivo =
-                                            currentUserEmail;
+                                        _model.correoObjetivo = '';
                                         safeSetState(() {});
                                         _model.mensaje =
                                             'Consultando el perfil de tu cuenta. Si no termina, revisá la conexión o los permisos y reintentá.';
@@ -415,6 +424,11 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           ),
                                           singleRecord: true,
                                         ).then((s) => s.firstOrNull);
+                                        if (_model.perfilSesion != null) {
+                                          _model.correoObjetivo =
+                                              _model.perfilSesion?.email;
+                                          safeSetState(() {});
+                                        }
                                         if ((_model.perfilSesion != null) &&
                                             (_model.perfilSesion?.displayName !=
                                                     null &&
@@ -445,20 +459,25 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                             _model.numeroTextController
                                                 ?.clear();
                                           });
-                                          safeSetState(() {
-                                            _model.correoTextController?.text =
-                                                _model.correoObjetivo!;
-                                          });
-                                          safeSetState(() {
-                                            _model.nombreTextController?.text =
-                                                _model
-                                                    .perfilSesion!.displayName;
-                                          });
-                                          safeSetState(() {
-                                            _model.numeroTextController?.text =
-                                                _model
-                                                    .perfilSesion!.phoneNumber;
-                                          });
+                                          if (_model.perfilSesion != null) {
+                                            safeSetState(() {
+                                              _model.correoTextController
+                                                      ?.text =
+                                                  _model.correoObjetivo!;
+                                            });
+                                            safeSetState(() {
+                                              _model.nombreTextController
+                                                      ?.text =
+                                                  _model.perfilSesion!
+                                                      .displayName;
+                                            });
+                                            safeSetState(() {
+                                              _model.numeroTextController
+                                                      ?.text =
+                                                  _model.perfilSesion!
+                                                      .phoneNumber;
+                                            });
+                                          }
                                           _model.recuperarPerfil =
                                               !(_model.perfilSesion != null);
                                           safeSetState(() {});
@@ -468,7 +487,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           safeSetState(() {});
                                           _model.mensaje = _model
                                                   .recuperarPerfil!
-                                              ? 'Falta el perfil. Ingresá la contraseña de esta misma cuenta para recuperar el acceso y completar tus datos. No se creará otra cuenta.'
+                                              ? 'Falta el perfil. Ingresá el correo y la contraseña de esta misma cuenta para recuperarlo. Verificaremos que conserve el mismo usuario; no se creará otra cuenta.'
                                               : 'Completá únicamente el perfil de tu cuenta actual. No se creará otra cuenta.';
                                           safeSetState(() {});
                                         }
@@ -884,7 +903,8 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           focusNode: _model.correoFocusNode,
                                           autofocus: false,
                                           enabled: true,
-                                          readOnly: _model.completarPerfil!,
+                                          readOnly: _model.completarPerfil! &&
+                                              !_model.recuperarPerfil!,
                                           obscureText: false,
                                           decoration: InputDecoration(
                                             isDense: false,
@@ -1269,6 +1289,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                       ))
                                         FFButtonWidget(
                                           onPressed: () async {
+                                            var _shouldSetState = false;
                                             if (loggedIn &&
                                                 !_model.completarPerfil!) {
                                               _model.elegirCuenta = true;
@@ -1289,7 +1310,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                 safeSetState(() {});
                                                 GoRouter.of(context)
                                                     .prepareAuthEvent();
-
+                                                _model.errorRegistro = null;
                                                 final user = await authManager
                                                     .createAccountWithEmail(
                                                   context,
@@ -1298,18 +1319,35 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                   _model
                                                       .contrasenaTextController
                                                       .text,
+                                                  onError: (error) => _model
+                                                      .errorRegistro = error,
+                                                  showErrorSnackbar: false,
                                                 );
-                                                if (user == null) {
+                                                if (user != null) {
+                                                  await UsersRecord.collection
+                                                      .doc(user.uid)
+                                                      .update(
+                                                          createUsersRecordData(
+                                                        rol: 'jugador',
+                                                      ));
+                                                } else if (_model
+                                                        .errorRegistro ==
+                                                    null) {
                                                   return;
                                                 }
 
-                                                await UsersRecord.collection
-                                                    .doc(user.uid)
-                                                    .update(
-                                                        createUsersRecordData(
-                                                      rol: 'jugador',
-                                                    ));
-
+                                                _shouldSetState = true;
+                                                if (_model.errorRegistro !=
+                                                        null &&
+                                                    _model.errorRegistro !=
+                                                        '') {
+                                                  _model.mensaje =
+                                                      _model.errorRegistro;
+                                                  safeSetState(() {});
+                                                  if (_shouldSetState)
+                                                    safeSetState(() {});
+                                                  return;
+                                                }
                                                 if (loggedIn) {
                                                   _model.uidObjetivo =
                                                       currentUserUid;
@@ -1330,6 +1368,9 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                     .numeroTextController.text,
                                               );
                                             }
+
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
                                           },
                                           text: _model.completarPerfil!
                                               ? 'Guardar perfil'
@@ -1395,30 +1436,49 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                             if (loggedIn &&
                                                 (currentUserUid ==
                                                     _model.uidObjetivo)) {
+                                              _model.correoObjetivo = _model
+                                                  .correoTextController.text;
+                                              safeSetState(() {});
                                               _model.mensaje =
                                                   'Verificando el acceso de tu cuenta para recuperar el perfil.';
                                               safeSetState(() {});
                                               GoRouter.of(context)
                                                   .prepareAuthEvent();
-
+                                              _model.errorRecuperacion = null;
                                               final user = await authManager
                                                   .signInWithEmail(
                                                 context,
                                                 _model.correoObjetivo!,
                                                 _model.contrasenaTextController
                                                     .text,
+                                                onError: (error) => _model
+                                                    .errorRecuperacion = error,
+                                                showErrorSnackbar: false,
                                               );
-                                              if (user == null) {
+                                              if (user == null &&
+                                                  _model.errorRecuperacion ==
+                                                      null) {
                                                 return;
                                               }
 
-                                              await _model.guardarDatosPerfil(
-                                                context,
-                                                nombre: _model
-                                                    .nombreTextController.text,
-                                                telefono: _model
-                                                    .numeroTextController.text,
-                                              );
+                                              if (_model.errorRecuperacion !=
+                                                      null &&
+                                                  _model.errorRecuperacion !=
+                                                      '') {
+                                                _model.mensaje =
+                                                    _model.errorRecuperacion;
+                                                safeSetState(() {});
+                                              } else {
+                                                await _model.guardarDatosPerfil(
+                                                  context,
+                                                  nombre: _model
+                                                      .nombreTextController
+                                                      .text,
+                                                  telefono: _model
+                                                      .numeroTextController
+                                                      .text,
+                                                );
+                                              }
                                             } else {
                                               _model.elegirCuenta = loggedIn;
                                               safeSetState(() {});
@@ -1430,6 +1490,8 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                                   'La sesión cambió. Volvé a elegir tu cuenta.';
                                               safeSetState(() {});
                                             }
+
+                                            safeSetState(() {});
                                           },
                                           text: FFLocalizations.of(context)
                                               .getText(

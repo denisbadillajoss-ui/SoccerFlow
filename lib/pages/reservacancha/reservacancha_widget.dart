@@ -8,7 +8,6 @@ import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
-import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/foundation.dart';
@@ -47,6 +46,8 @@ class _ReservacanchaWidgetState extends State<ReservacanchaWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
+      FFAppState().ultimoCodigoReserva = '';
+      FFAppState().update(() {});
       await _model.cargarCancha(context);
     });
 
@@ -548,50 +549,66 @@ class _ReservacanchaWidgetState extends State<ReservacanchaWidget> {
                       borderRadius: BorderRadius.circular(24.0),
                     ),
                   ),
-                  Container(
-                    width: 160.0,
-                    height: 160.0,
-                    child: custom_widgets.QrReserva(
+                  if (valueOrDefault<bool>(
+                    FFAppState().ultimoCodigoReserva != null &&
+                        FFAppState().ultimoCodigoReserva != '',
+                    false,
+                  ))
+                    Container(
                       width: 160.0,
                       height: 160.0,
-                      data: functions.codigoQrReserva(widget!.canchaRef?.id),
+                      child: custom_widgets.QrReserva(
+                        width: 160.0,
+                        height: 160.0,
+                        data: FFAppState().ultimoCodigoReserva,
+                      ),
                     ),
-                  ),
-                  FFButtonWidget(
-                    onPressed: () async {
-                      FFAppState().ultimoCodigoReserva =
-                          functions.codigoQrReserva(widget!.canchaRef?.id);
-                      safeSetState(() {});
-                      await actions.copiarCodigo(
-                        FFAppState().ultimoCodigoReserva,
-                      );
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text(
-                            'Código copiado',
-                            style: TextStyle(
-                              color: FlutterFlowTheme.of(context).primaryText,
+                  if (valueOrDefault<bool>(
+                    FFAppState().ultimoCodigoReserva != null &&
+                        FFAppState().ultimoCodigoReserva != '',
+                    false,
+                  ))
+                    FFButtonWidget(
+                      onPressed: () async {
+                        await actions.copiarCodigo(
+                          FFAppState().ultimoCodigoReserva,
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              'Código copiado',
+                              style: TextStyle(
+                                color: FlutterFlowTheme.of(context).primaryText,
+                              ),
                             ),
+                            duration: Duration(milliseconds: 4000),
+                            backgroundColor:
+                                FlutterFlowTheme.of(context).secondary,
                           ),
-                          duration: Duration(milliseconds: 4000),
-                          backgroundColor:
-                              FlutterFlowTheme.of(context).secondary,
-                        ),
-                      );
-                    },
-                    text: FFLocalizations.of(context).getText(
-                      'j8l0zmdr' /* Copiar código */,
-                    ),
-                    options: FFButtonOptions(
-                      height: 40.0,
-                      padding:
-                          EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 0.0),
-                      iconPadding:
-                          EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
-                      color: FlutterFlowTheme.of(context).primary,
-                      textStyle:
-                          FlutterFlowTheme.of(context).titleSmall.override(
-                                font: GoogleFonts.interTight(
+                        );
+                      },
+                      text: FFLocalizations.of(context).getText(
+                        'j8l0zmdr' /* Copiar código */,
+                      ),
+                      options: FFButtonOptions(
+                        height: 40.0,
+                        padding: EdgeInsetsDirectional.fromSTEB(
+                            16.0, 0.0, 16.0, 0.0),
+                        iconPadding:
+                            EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                        color: FlutterFlowTheme.of(context).primary,
+                        textStyle:
+                            FlutterFlowTheme.of(context).titleSmall.override(
+                                  font: GoogleFonts.interTight(
+                                    fontWeight: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontWeight,
+                                    fontStyle: FlutterFlowTheme.of(context)
+                                        .titleSmall
+                                        .fontStyle,
+                                  ),
+                                  color: Colors.white,
+                                  letterSpacing: 0.0,
                                   fontWeight: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .fontWeight,
@@ -599,19 +616,10 @@ class _ReservacanchaWidgetState extends State<ReservacanchaWidget> {
                                       .titleSmall
                                       .fontStyle,
                                 ),
-                                color: Colors.white,
-                                letterSpacing: 0.0,
-                                fontWeight: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .fontWeight,
-                                fontStyle: FlutterFlowTheme.of(context)
-                                    .titleSmall
-                                    .fontStyle,
-                              ),
-                      elevation: 0.0,
-                      borderRadius: BorderRadius.circular(8.0),
+                        elevation: 0.0,
+                        borderRadius: BorderRadius.circular(8.0),
+                      ),
                     ),
-                  ),
                 ].divide(SizedBox(height: 20.0)),
               ),
             ),

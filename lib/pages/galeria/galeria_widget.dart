@@ -72,7 +72,7 @@ class _GaleriaWidgetState extends State<GaleriaWidget> {
                 size: 24.0,
               ),
               onPressed: () async {
-                context.goNamed(HomePageWidget.routeName);
+                context.safePop();
               },
             ),
           )),
@@ -93,7 +93,26 @@ class _GaleriaWidgetState extends State<GaleriaWidget> {
                   fontStyle: FlutterFlowTheme.of(context).appBarTitle.fontStyle,
                 ),
           ),
-          actions: [],
+          actions: [
+            MergeSemantics(
+                child: Semantics(
+              label: 'Actualizar galería',
+              child: FlutterFlowIconButton(
+                buttonSize: 48.0,
+                icon: Icon(
+                  Icons.refresh,
+                  color: FlutterFlowTheme.of(context).primary,
+                  size: 24.0,
+                ),
+                onPressed: () async {
+                  if (Navigator.of(context).canPop()) {
+                    context.pop();
+                  }
+                  context.pushNamed(GaleriaWidget.routeName);
+                },
+              ),
+            )),
+          ],
           centerTitle: true,
           elevation: 0.0,
         ),

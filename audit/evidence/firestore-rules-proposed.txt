@@ -1,0 +1,17 @@
+✔ new user can read own missing profile before Create User Document (32.3603ms)
+✔ owner can create and read profile with matching UID (29.2187ms)
+✔ user cannot promote own role to admin (20.0789ms)
+✔ user can complete own name and phone without changing identity (18.0239ms)
+✔ cannot read another user private profile (18.2681ms)
+✔ owner can update same team document (29.4639ms)
+✔ regular user cannot create official matches (22.3225ms)
+✔ regular user cannot delete gallery images (19.4319ms)
+✔ reservation writes remain blocked while exclusivity is unimplemented (10.552ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.6227

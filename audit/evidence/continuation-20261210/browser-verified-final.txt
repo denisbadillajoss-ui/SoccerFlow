@@ -1,0 +1,416 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Login 320x568 no rendering exceptions
+00:03 +1: Login 360x640 no rendering exceptions
+00:05 +2: Login 375x667 no rendering exceptions
+00:06 +3: Login 390x844 no rendering exceptions
+00:08 +4: Login 393x852 no rendering exceptions
+00:10 +5: Login 412x915 no rendering exceptions
+00:12 +6: Login 430x932 no rendering exceptions
+00:13 +7: Login 768x1024 no rendering exceptions
+00:15 +8: Registro 320x568 no rendering exceptions
+00:17 +9: Registro 360x640 no rendering exceptions
+00:19 +10: Registro 375x667 no rendering exceptions
+00:20 +11: Registro 390x844 no rendering exceptions
+00:22 +12: Registro 393x852 no rendering exceptions
+00:24 +13: Registro 412x915 no rendering exceptions
+00:26 +14: Registro 430x932 no rendering exceptions
+00:27 +15: Registro 768x1024 no rendering exceptions
+00:29 +16: HomePage 320x568 no rendering exceptions
+00:31 +17: HomePage 360x640 no rendering exceptions
+00:33 +18: HomePage 375x667 no rendering exceptions
+00:34 +19: HomePage 390x844 no rendering exceptions
+00:36 +20: HomePage 393x852 no rendering exceptions
+00:38 +21: HomePage 412x915 no rendering exceptions
+00:40 +22: HomePage 430x932 no rendering exceptions
+00:41 +23: HomePage 768x1024 no rendering exceptions
+00:43 +24: MiEquipo 320x568 no rendering exceptions
+00:45 +25: MiEquipo 360x640 no rendering exceptions
+00:47 +26: MiEquipo 375x667 no rendering exceptions
+00:49 +27: MiEquipo 390x844 no rendering exceptions
+00:50 +28: MiEquipo 393x852 no rendering exceptions
+00:52 +29: MiEquipo 412x915 no rendering exceptions
+00:54 +30: MiEquipo 430x932 no rendering exceptions
+00:56 +31: MiEquipo 768x1024 no rendering exceptions
+00:58 +32: Equipos 320x568 no rendering exceptions
+00:59 +33: Equipos 360x640 no rendering exceptions
+01:01 +34: Equipos 375x667 no rendering exceptions
+01:03 +35: Equipos 390x844 no rendering exceptions
+01:05 +36: Equipos 393x852 no rendering exceptions
+01:06 +37: Equipos 412x915 no rendering exceptions
+01:08 +38: Equipos 430x932 no rendering exceptions
+01:10 +39: Equipos 768x1024 no rendering exceptions
+01:12 +40: DetallesEquipos 320x568 no rendering exceptions
+01:13 +41: DetallesEquipos 360x640 no rendering exceptions
+01:15 +42: DetallesEquipos 375x667 no rendering exceptions
+01:16 +43: DetallesEquipos 390x844 no rendering exceptions
+01:18 +44: DetallesEquipos 393x852 no rendering exceptions
+01:20 +45: DetallesEquipos 412x915 no rendering exceptions
+01:21 +46: DetallesEquipos 430x932 no rendering exceptions
+01:23 +47: DetallesEquipos 768x1024 no rendering exceptions
+01:24 +48: crearequipo 320x568 no rendering exceptions
+01:26 +49: crearequipo 360x640 no rendering exceptions
+01:28 +50: crearequipo 375x667 no rendering exceptions
+01:30 +51: crearequipo 390x844 no rendering exceptions
+01:32 +52: crearequipo 393x852 no rendering exceptions
+01:34 +53: crearequipo 412x915 no rendering exceptions
+01:36 +54: crearequipo 430x932 no rendering exceptions
+01:37 +55: crearequipo 768x1024 no rendering exceptions
+01:39 +56: Canchas 320x568 no rendering exceptions
+01:41 +57: Canchas 360x640 no rendering exceptions
+01:43 +58: Canchas 375x667 no rendering exceptions
+01:44 +59: Canchas 390x844 no rendering exceptions
+01:46 +60: Canchas 393x852 no rendering exceptions
+01:48 +61: Canchas 412x915 no rendering exceptions
+01:49 +62: Canchas 430x932 no rendering exceptions
+01:51 +63: Canchas 768x1024 no rendering exceptions
+01:53 +64: reservacancha 320x568 no rendering exceptions
+01:54 +65: reservacancha 360x640 no rendering exceptions
+01:56 +66: reservacancha 375x667 no rendering exceptions
+01:57 +67: reservacancha 390x844 no rendering exceptions
+01:59 +68: reservacancha 393x852 no rendering exceptions
+02:01 +69: reservacancha 412x915 no rendering exceptions
+02:02 +70: reservacancha 430x932 no rendering exceptions
+02:04 +71: reservacancha 768x1024 no rendering exceptions
+02:05 +72: Partidos 320x568 no rendering exceptions
+02:07 +73: Partidos 360x640 no rendering exceptions
+02:08 +74: Partidos 375x667 no rendering exceptions
+02:10 +75: Partidos 390x844 no rendering exceptions
+02:11 +76: Partidos 393x852 no rendering exceptions
+02:13 +77: Partidos 412x915 no rendering exceptions
+02:14 +78: Partidos 430x932 no rendering exceptions
+02:16 +79: Partidos 768x1024 no rendering exceptions
+02:17 +80: Galeria 320x568 no rendering exceptions
+02:19 +81: Galeria 360x640 no rendering exceptions
+02:21 +82: Galeria 375x667 no rendering exceptions
+02:22 +83: Galeria 390x844 no rendering exceptions
+02:24 +84: Galeria 393x852 no rendering exceptions
+02:25 +85: Galeria 412x915 no rendering exceptions
+02:27 +86: Galeria 430x932 no rendering exceptions
+02:28 +87: Galeria 768x1024 no rendering exceptions
+02:30 +88: /login keyboard and 1.5 text scale
+02:30 +88: MiEquipo 320x568 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 360x640 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 375x667 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 390x844 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 393x852 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 412x915 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 430x932 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 768x1024 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+02:30 +88: MiEquipo 320x568 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 360x640 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 375x667 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 390x844 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 393x852 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 412x915 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 430x932 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:30 +88: MiEquipo 768x1024 no rendering exceptions
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:31 +89: /registro keyboard and 1.5 text scale
+02:33 +90: /crearEquipo?equipoRef=audit-team keyboard and 1.5 text scale
+02:34 +91: MiEquipo without team remains navigable
+02:36 +92: Flow Login credentials then logout protects private route
+02:36 +92: MiEquipo without team remains navigable
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+02:42 +92: Flow Login credentials then logout protects private route
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L26
+AUDIT logout: global=null, routerUser=null
+02:48 +93: Flow active session continues without overwriting profile
+02:53 +94: Flow active session explicitly logs out to register another
+02:57 +95: Flow registration invalid fields creates no account
+03:00 +96: Flow new registration must complete UID profile before Home
+AUDIT signup UID: auth=39a9ryWUuDTMQEht3vvHzmDTKXuQ, global=39a9ryWUuDTMQEht3vvHzmDTKXuQ, ref=users/39a9ryWUuDTMQEht3vvHzmDTKXuQ
+03:04 +97: Flow duplicate email displays error without creating session
+03:08 +98: Flow invalid credentials stay on Login with real error
+03:11 +99: Flow MiEquipo long name small screen and navigation icons
+03:16 +100: Flow selected team search details and return
+03:23 +101: Guard /detallesEquipos has explanation and safe return
+03:26 +102: Guard /detallesEquipos?equipoRef=deleted-local-team has explanation and safe return
+03:28 +103: Guard /reservacancha has explanation and safe return
+03:31 +104: Missing profile MiEquipo offers recovery without blocking
+03:31 +104: Flow MiEquipo long name small screen and navigation icons
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+03:34 +105: Team create edit and reload preserves document identity
+03:34 +105: Missing profile MiEquipo offers recovery without blocking
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+03:50 +106: Recovery missing profile preserves authenticated UID
+03:51 +106: Team create edit and reload preserves document identity
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+03:58 +107: Recovery with another account never overwrites its profile
+04:05 +108: (tearDownAll)
+04:05 +108: All tests passed!

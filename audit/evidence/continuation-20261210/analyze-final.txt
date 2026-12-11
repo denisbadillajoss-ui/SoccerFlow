@@ -1,0 +1,539 @@
+Analyzing SoccerFlow-audit-20261209...                          
+
+warning - The name Color is shown, but isn't used. Try removing the name from the list of shown members - lib\app_state.dart:2:26 - unused_shown_name
+warning - The name Colors is shown, but isn't used. Try removing the name from the list of shown members - lib\app_state.dart:2:33 - unused_shown_name
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\app_state.dart:3:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\app_state.dart:4:8 - unused_import
+warning - Unused import: '/backend/api_requests/api_manager.dart'. Try removing the import directive - lib\app_state.dart:5:8 - unused_import
+warning - Unused import: 'flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\app_state.dart:7:8 - unused_import
+warning - The declaration '_safeInitAsync' isn't referenced. Try removing the declaration of '_safeInitAsync' - lib\app_state.dart:51:8 - unused_element
+   info - The imported package 'crypto' isn't a dependency of the importing package. Try adding a dependency for 'crypto' in the 'pubspec.yaml' file - lib\auth\firebase_auth\apple_auth.dart:4:8 - depend_on_referenced_packages
+warning - Unused import: 'package:flutter/foundation.dart'. Try removing the import directive - lib\auth\firebase_auth\auth_util.dart:3:8 - unused_import
+warning - Unused import: '../auth_manager.dart'. Try removing the import directive - lib\auth\firebase_auth\auth_util.dart:6:8 - unused_import
+   info - The import of '../base_auth_user_provider.dart' is unnecessary because all of the used elements are also provided by the import of 'firebase_auth_manager.dart'. Try removing the import directive - lib\auth\firebase_auth\auth_util.dart:7:8 - unnecessary_import
+   info - The import of '../../flutter_flow/flutter_flow_util.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\auth\firebase_auth\auth_util.dart:8:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\auth\firebase_auth\auth_util.dart:11:8 - unnecessary_import
+   info - Parameter 'key' could be a super parameter. Trying converting 'key' to a super parameter - lib\auth\firebase_auth\auth_util.dart:66:9 - use_super_parameters
+   info - The import of '../base_auth_user_provider.dart' is unnecessary because all of the used elements are also provided by the import of 'firebase_user_provider.dart'. Try removing the import directive - lib\auth\firebase_auth\firebase_auth_manager.dart:7:8 - unnecessary_import
+warning - Unused import: '../../flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\auth\firebase_auth\firebase_auth_manager.dart:8:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\auth\firebase_auth\firebase_auth_manager.dart:11:8 - unused_import
+warning - Unused import: 'package:stream_transform/stream_transform.dart'. Try removing the import directive - lib\auth\firebase_auth\firebase_auth_manager.dart:12:8 - unused_import
+warning - The value of the field '_phoneAuthVerificationCode' isn't used. Try removing the field, or using it - lib\auth\firebase_auth\firebase_auth_manager.dart:59:11 - unused_field
+warning - The value of the field '_webPhoneAuthConfirmationResult' isn't used. Try removing the field, or using it - lib\auth\firebase_auth\firebase_auth_manager.dart:61:23 - unused_field
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\auth\firebase_auth\firebase_auth_manager.dart:77:9 - avoid_print
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:86:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:87:30 - use_build_context_synchronously
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\auth\firebase_auth\firebase_auth_manager.dart:104:9 - avoid_print
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:113:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:114:30 - use_build_context_synchronously
+warning - The method doesn't override an inherited method. Try updating this class to match the superclass, or removing the override annotation - lib\auth\firebase_auth\firebase_auth_manager.dart:123:10 - override_on_non_overriding_member
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\auth\firebase_auth\firebase_auth_manager.dart:131:9 - avoid_print
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:138:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:139:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:159:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:160:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:167:26 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:457:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\auth\firebase_auth\firebase_auth_manager.dart:458:30 - use_build_context_synchronously
+   info - The member 'loggedIn' overrides an inherited member but isn't annotated with '@override'. Try adding the '@override' annotation - lib\auth\firebase_auth\firebase_user_provider.dart:13:12 - annotate_overrides
+warning - Unused import: 'package:flutter/foundation.dart'. Try removing the import directive - lib\auth\firebase_auth\github_auth.dart:2:8 - unused_import
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\auth\firebase_auth\pending_email_change.dart:26:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\auth\firebase_auth\pending_email_change.dart:70:5 - avoid_print
+warning - Unused import: 'dart:typed_data'. Try removing the import directive - lib\backend\api_requests\api_calls.dart:2:8 - unused_import
+warning - The declaration '_kPrivateApiFunctionName' isn't referenced. Try removing the declaration of '_kPrivateApiFunctionName' - lib\backend\api_requests\api_calls.dart:16:7 - unused_element
+warning - The declaration '_serializeList' isn't referenced. Try removing the declaration of '_serializeList' - lib\backend\api_requests\api_calls.dart:85:8 - unused_element
+warning - The declaration '_serializeJson' isn't referenced. Try removing the declaration of '_serializeJson' - lib\backend\api_requests\api_calls.dart:97:8 - unused_element
+   info - The import of 'dart:async' is unnecessary because all of the used elements are also provided by the import of 'dart:core'. Try removing the import directive - lib\backend\api_requests\api_manager.dart:3:8 - unnecessary_import
+   info - The import of 'dart:typed_data' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/foundation.dart'. Try removing the import directive - lib\backend\api_requests\api_manager.dart:7:8 - unnecessary_import
+   info - Unnecessary use of getter and setter to wrap a field. Try removing the getter and setter and renaming the field - lib\backend\api_requests\browser_client_stub.dart:16:12 - unnecessary_getters_setters
+warning - This 'onError' handler must return a value assignable to 'AggregateQuerySnapshot', but ends without returning a value. Try adding a return statement - lib\backend\backend.dart:262:47 - body_might_complete_normally_catch_error
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\backend\backend.dart:263:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\backend\backend.dart:280:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\backend\backend.dart:285:18 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\backend\backend.dart:309:18 - avoid_print
+   info - Use a function declaration rather than a variable assignment to bind a function to a name. Try rewriting the closure assignment as a function declaration - lib\backend\backend.dart:370:9 - prefer_function_declarations_over_variables
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\backend\backend.dart:374:18 - avoid_print
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\canchas_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\canchas_record.dart:13:3 - use_super_parameters
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\equipos_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\equipos_record.dart:13:3 - use_super_parameters
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\galeria_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\galeria_record.dart:12:3 - use_super_parameters
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\partidos_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\partidos_record.dart:12:3 - use_super_parameters
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\reservas_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\reservas_record.dart:13:3 - use_super_parameters
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\backend\schema\structs\clima_naranjo_current_weather_struct.dart:6:8 - unnecessary_import
+   info - The import of 'index.dart' is unnecessary because all of the used elements are also provided by the import of 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\backend\schema\structs\clima_naranjo_current_weather_struct.dart:8:8 - unnecessary_import
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\backend\schema\structs\clima_naranjo_current_weather_units_struct.dart:6:8 - unnecessary_import
+   info - The import of 'index.dart' is unnecessary because all of the used elements are also provided by the import of 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\backend\schema\structs\clima_naranjo_current_weather_units_struct.dart:8:8 - unnecessary_import
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'index.dart'. Try removing the import directive - lib\backend\schema\structs\clima_naranjo_struct.dart:6:8 - unnecessary_import
+   info - The import of '/backend/schema/util/schema_util.dart' is unnecessary because all of the used elements are also provided by the import of 'package:collection/collection.dart'. Try removing the import directive - lib\backend\schema\users_record.dart:6:8 - unnecessary_import
+   info - Parameters ''reference' and 'data'' could be super parameters. Trying converting ''reference' and 'data'' to super parameters - lib\backend\schema\users_record.dart:12:3 - use_super_parameters
+   info - The import of 'package:flutter/material.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/schema/util/schema_util.dart'. Try removing the import directive - lib\backend\schema\util\firestore_util.dart:2:8 - unnecessary_import
+   info - The import of 'package:from_css_color/from_css_color.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/schema/util/schema_util.dart'. Try removing the import directive - lib\backend\schema\util\firestore_util.dart:3:8 - unnecessary_import
+   info - Function literals shouldn't be passed to 'forEach'. Try using a 'for' loop - lib\backend\schema\util\firestore_util.dart:128:14 - avoid_function_literals_in_foreach_calls
+   info - An uninitialized variable should have an explicit type annotation. Try adding a type annotation - lib\backend\schema\util\schema_util.dart:28:11 - prefer_typing_uninitialized_variables
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:2:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:6:8 - unused_import
+warning - Unused import: '/custom_code/actions/index.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:8:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\actions\copiar_codigo.dart:9:8 - unused_import
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:1:8 - unused_import
+warning - Unused import: 'dart:math'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:4:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:5:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:6:8 - unused_import
+warning - Unused import: 'package:timeago/timeago.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/uploaded_file.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:11:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:13:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:15:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\custom_code\functions\codigo_qr_reserva.dart:16:8 - unused_import
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:1:8 - unused_import
+warning - Unused import: 'dart:math'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:4:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:5:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:6:8 - unused_import
+warning - Unused import: 'package:timeago/timeago.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/uploaded_file.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:11:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:13:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:15:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\custom_code\functions\es_admin.dart:16:8 - unused_import
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:1:8 - unused_import
+warning - Unused import: 'dart:math'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:4:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:5:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:6:8 - unused_import
+warning - Unused import: 'package:timeago/timeago.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/uploaded_file.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:11:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:13:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:15:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\custom_code\functions\etiqueta_estado.dart:16:8 - unused_import
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:1:8 - unused_import
+warning - Unused import: 'dart:math'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:4:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:5:8 - unused_import
+warning - Unused import: 'package:timeago/timeago.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/uploaded_file.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:11:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:13:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:15:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\custom_code\functions\fecha_corta.dart:16:8 - unused_import
+warning - Unused import: 'dart:convert'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:1:8 - unused_import
+warning - Unused import: 'dart:math'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:2:8 - unused_import
+warning - Unused import: 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:4:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:5:8 - unused_import
+warning - Unused import: 'package:intl/intl.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:6:8 - unused_import
+warning - Unused import: 'package:timeago/timeago.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:10:8 - unused_import
+warning - Unused import: '/flutter_flow/uploaded_file.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:11:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:13:8 - unused_import
+warning - Unused import: '/backend/schema/structs/index.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:15:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\custom_code\functions\formato_marcador.dart:16:8 - unused_import
+   info - The import of '/backend/backend.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:2:8 - unnecessary_import
+   info - The import of '/backend/schema/structs/index.dart' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:3:8 - unnecessary_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:6:8 - unused_import
+warning - Unused import: '/custom_code/widgets/index.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:7:8 - unused_import
+warning - Unused import: '/custom_code/actions/index.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\custom_code\widgets\qr_reserva.dart:9:8 - unused_import
+   info - 'value' is deprecated and shouldn't be used. Use initialValue instead. This will set the initial value for the form field. This feature was deprecated after v3.33.0-1.0.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_drop_down.dart:222:7 - deprecated_member_use
+   info - Parameter 'key' could be a super parameter. Trying converting 'key' to a super parameter - lib\flutter_flow\flutter_flow_icon_button.dart:5:9 - use_super_parameters
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:86:14 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:88:31 - deprecated_member_use
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:116:18 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:118:31 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:122:31 - deprecated_member_use
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:129:24 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:131:31 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:135:31 - deprecated_member_use
+   info - 'MaterialStateProperty' is deprecated and shouldn't be used. Use WidgetStateProperty instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:143:21 - deprecated_member_use
+   info - 'MaterialState' is deprecated and shouldn't be used. Use WidgetState instead. Moved to the Widgets layer to make code available outside of Material. This feature was deprecated after v3.19.0-0.3.pre. Try replacing the use of the deprecated member with the replacement - lib\flutter_flow\flutter_flow_icon_button.dart:144:29 - deprecated_member_use
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\flutter_flow\flutter_flow_icon_button.dart:163:19 - sized_box_for_whitespace
+   info - Parameter 'key' could be a super parameter. Trying converting 'key' to a super parameter - lib\flutter_flow\flutter_flow_language_selector.dart:30:9 - use_super_parameters
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\flutter_flow\flutter_flow_language_selector.dart:66:41 - sized_box_for_whitespace
+   info - Parameter 'key' could be a super parameter. Trying converting 'key' to a super parameter - lib\flutter_flow\flutter_flow_language_selector.dart:92:9 - use_super_parameters
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\flutter_flow\flutter_flow_language_selector.dart:132:14 - sized_box_for_whitespace
+warning - Unused import: 'flutter_flow_util.dart'. Try removing the import directive - lib\flutter_flow\flutter_flow_model.dart:5:8 - unused_import
+   info - Unnecessary use of getter and setter to wrap a field. Try removing the getter and setter and renaming the field - lib\flutter_flow\flutter_flow_model.dart:54:10 - unnecessary_getters_setters
+   info - Unnecessary return type on a setter. Try removing the return type - lib\flutter_flow\flutter_flow_model.dart:55:3 - avoid_return_types_on_setters
+   info - Function literals shouldn't be passed to 'forEach'. Try using a 'for' loop - lib\flutter_flow\flutter_flow_model.dart:133:44 - avoid_function_literals_in_foreach_calls
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:422:14 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:423:15 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:427:14 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:428:15 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:432:14 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:433:15 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:437:14 - unnecessary_const
+   info - Unnecessary 'const' keyword. Try removing the keyword - lib\flutter_flow\flutter_flow_theme.dart:438:15 - unnecessary_const
+warning - Unused import: 'lat_lng.dart'. Try removing the import directive - lib\flutter_flow\flutter_flow_util.dart:17:8 - unused_import
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\flutter_flow\flutter_flow_util.dart:450:22 - sized_box_for_whitespace
+   info - The import of 'package:go_router/go_router.dart' is unnecessary because all of the used elements are also provided by the import of '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:4:8 - unnecessary_import
+   info - The import of 'package:page_transition/page_transition.dart' is unnecessary because all of the used elements are also provided by the import of '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:5:8 - unnecessary_import
+warning - Unused import: '/main.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:12:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:13:8 - unused_import
+warning - Unused import: '/flutter_flow/lat_lng.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:14:8 - unused_import
+warning - Unused import: '/flutter_flow/place.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:15:8 - unused_import
+   info - The import of 'serialization_util.dart' is unnecessary because all of the used elements are also provided by the import of '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\flutter_flow\nav\nav.dart:17:8 - unnecessary_import
+   info - The import of 'package:from_css_color/from_css_color.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\flutter_flow\nav\serialization_util.dart:4:8 - unnecessary_import
+   info - The import of '/backend/schema/structs/index.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\flutter_flow\nav\serialization_util.dart:7:8 - unnecessary_import
+   info - The import of '../../flutter_flow/lat_lng.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\flutter_flow\nav\serialization_util.dart:9:8 - unnecessary_import
+warning - This default clause is covered by the previous cases. Try removing the default clause, or restructuring the preceding patterns - lib\flutter_flow\nav\serialization_util.dart:102:7 - unreachable_switch_default
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\flutter_flow\nav\serialization_util.dart:107:5 - avoid_print
+   info - The constant name 'String' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:212:3 - constant_identifier_names
+   info - The constant name 'DateTime' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:214:3 - constant_identifier_names
+   info - The constant name 'DateTimeRange' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:215:3 - constant_identifier_names
+   info - The constant name 'LatLng' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:216:3 - constant_identifier_names
+   info - The constant name 'Color' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:217:3 - constant_identifier_names
+   info - The constant name 'FFPlace' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:218:3 - constant_identifier_names
+   info - The constant name 'FFUploadedFile' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:219:3 - constant_identifier_names
+   info - The constant name 'JSON' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:220:3 - constant_identifier_names
+   info - The constant name 'Document' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:222:3 - constant_identifier_names
+   info - The constant name 'DocumentReference' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:223:3 - constant_identifier_names
+   info - The constant name 'DataStruct' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\flutter_flow\nav\serialization_util.dart:224:3 - constant_identifier_names
+   info - Use 'whereType' to select elements of a given type. Try rewriting the expression to use 'whereType' - lib\flutter_flow\nav\serialization_util.dart:244:12 - prefer_iterable_wheretype
+   info - Don't invoke 'print' in production code. Try using a logging framework - lib\flutter_flow\nav\serialization_util.dart:291:5 - avoid_print
+   info - Use 'whereType' to select elements of a given type. Try rewriting the expression to use 'whereType' - lib\flutter_flow\nav\serialization_util.dart:313:20 - prefer_iterable_wheretype
+   info - Use a function declaration rather than a variable assignment to bind a function to a name. Try rewriting the closure assignment as a function declaration - lib\flutter_flow\upload_data.dart:63:9 - prefer_function_declarations_over_variables
+   info - Use the '??' operator rather than '?:' when testing for 'null'. Try rewriting the code to use '??' - lib\flutter_flow\upload_data.dart:311:15 - prefer_if_null_operators
+warning - Unused import: 'package:firebase_core/firebase_core.dart'. Try removing the import directive - lib\main.dart:7:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\main.dart:12:8 - unused_import
+   info - The import of 'flutter_flow/nav/nav.dart' is unnecessary because all of the used elements are also provided by the import of 'flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\main.dart:15:8 - unnecessary_import
+warning - Unused import: 'index.dart'. Try removing the import directive - lib\main.dart:16:8 - unused_import
+   info - Constructors for public widgets should have a named 'key' parameter. Try adding a named parameter to the constructor - lib\main.dart:34:7 - use_key_in_widget_constructors
+   info - Invalid use of a private type in a public API. Try making the private type public, or making the API that uses the private type also be private - lib\main.dart:39:10 - library_private_types_in_public_api
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:1:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:2:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:7:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:8:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:12:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\canchas\canchas_model.dart:13:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\canchas\canchas_widget.dart:7:8 - unused_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\canchas\canchas_widget.dart:8:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\canchas\canchas_widget.dart:12:8 - unused_import
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\canchas\canchas_widget.dart:267:97 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\canchas\canchas_widget.dart:393:101 - unnecessary_non_null_assertion
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\canchas\canchas_widget.dart:446:102 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\canchas\canchas_widget.dart:446:148 - invalid_null_aware_operator
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:7:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:8:8 - unused_import
+   info - The import of 'crearequipo_widget.dart' is unnecessary because all of the used elements are also provided by the import of '/index.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:10:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:11:8 - unnecessary_import
+warning - Unused import: 'package:easy_debounce/easy_debounce.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:13:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:15:8 - unused_import
+warning - Unused import: 'package:flutter/services.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:16:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:17:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_model.dart:18:8 - unused_import
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\pages\crearequipo\crearequipo_model.dart:213:23 - unnecessary_null_comparison
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\crearequipo\crearequipo_model.dart:267:9 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\crearequipo\crearequipo_model.dart:285:23 - invalid_null_aware_operator
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\crearequipo\crearequipo_model.dart:289:7 - use_build_context_synchronously
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_widget.dart:8:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_widget.dart:10:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\crearequipo\crearequipo_widget.dart:17:8 - unused_import
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:50:18 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:187:41 - unnecessary_non_null_assertion
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\crearequipo\crearequipo_widget.dart:263:37 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\crearequipo\crearequipo_widget.dart:434:37 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\crearequipo\crearequipo_widget.dart:605:37 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\crearequipo\crearequipo_widget.dart:776:37 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\crearequipo\crearequipo_widget.dart:947:37 - sized_box_for_whitespace
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\pages\crearequipo\crearequipo_widget.dart:1190:51 - curly_braces_in_flow_control_structures
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:1200:61 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:1214:57 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:1216:63 - unnecessary_non_null_assertion
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\crearequipo\crearequipo_widget.dart:1239:51 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\crearequipo\crearequipo_widget.dart:1266:68 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\crearequipo\crearequipo_widget.dart:1332:68 - use_build_context_synchronously
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:1337:51 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\crearequipo\crearequipo_widget.dart:1387:54 - unnecessary_non_null_assertion
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:1:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:7:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:9:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:12:8 - unused_import
+warning - Unused import: 'package:collection/collection.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:13:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:15:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:16:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_model.dart:17:8 - unused_import
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\pages\detalles_equipos\detalles_equipos_model.dart:64:23 - unnecessary_null_comparison
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_widget.dart:8:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_widget.dart:10:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\detalles_equipos\detalles_equipos_widget.dart:14:8 - unused_import
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\detalles_equipos\detalles_equipos_widget.dart:328:101 - invalid_null_aware_operator
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\detalles_equipos\detalles_equipos_widget.dart:417:51 - unnecessary_non_null_assertion
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\detalles_equipos\detalles_equipos_widget.dart:520:33 - use_build_context_synchronously
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:2:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:6:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:8:8 - unused_import
+warning - Unused import: 'package:easy_debounce/easy_debounce.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:12:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:14:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\equipos\equipos_model.dart:15:8 - unused_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\equipos\equipos_widget.dart:8:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\equipos\equipos_widget.dart:14:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:1:8 - unused_import
+warning - Unused import: '/backend/backend.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:2:8 - unused_import
+warning - Unused import: '/backend/firebase_storage/storage.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:6:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:8:8 - unused_import
+warning - Unused import: '/flutter_flow/upload_data.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:9:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:11:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:15:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:17:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\galeria\galeria_model.dart:18:8 - unused_import
+   info - The variable name 'isDataUploading_uploadData53t' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\pages\galeria\galeria_model.dart:23:8 - non_constant_identifier_names
+   info - The variable name 'uploadedLocalFile_uploadData53t' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\pages\galeria\galeria_model.dart:24:18 - non_constant_identifier_names
+   info - The variable name 'uploadedFileUrl_uploadData53t' isn't a lowerCamelCase identifier. Try changing the name to follow the lowerCamelCase style - lib\pages\galeria\galeria_model.dart:26:10 - non_constant_identifier_names
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\galeria\galeria_widget.dart:11:8 - unnecessary_import
+warning - Unused import: '/index.dart'. Try removing the import directive - lib\pages\galeria\galeria_widget.dart:13:8 - unused_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\galeria\galeria_widget.dart:14:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\galeria\galeria_widget.dart:17:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:7:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:9:8 - unused_import
+   info - The import of '/backend/schema/structs/index.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:10:8 - unnecessary_import
+   info - The import of 'home_page_widget.dart' is unnecessary because all of the used elements are also provided by the import of '/index.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:12:8 - unnecessary_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:13:8 - unused_import
+warning - Unused import: 'package:auto_size_text/auto_size_text.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:14:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:17:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:18:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\home_page\home_page_model.dart:19:8 - unused_import
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:59:23 - invalid_null_aware_operator
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:60:9 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:64:27 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:76:27 - invalid_null_aware_operator
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\home_page\home_page_model.dart:77:29 - unnecessary_non_null_assertion
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:78:38 - invalid_null_aware_operator
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:81:11 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:85:31 - invalid_null_aware_operator
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\home_page\home_page_model.dart:90:36 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\home_page\home_page_model.dart:90:59 - unnecessary_non_null_assertion
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:91:32 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:102:26 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:125:13 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:128:11 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_model.dart:132:7 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:143:24 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:144:59 - invalid_null_aware_operator
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:146:23 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:148:62 - invalid_null_aware_operator
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:150:23 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:152:59 - invalid_null_aware_operator
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:154:19 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:157:81 - invalid_null_aware_operator
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:157:115 - invalid_null_aware_operator
+warning - The receiver can't be 'null' because of short-circuiting, so the null-aware operator '?.' can't be used. Try replacing the operator '?.' with '.' - lib\pages\home_page\home_page_model.dart:157:128 - invalid_null_aware_operator
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\home_page\home_page_widget.dart:8:8 - unnecessary_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\home_page\home_page_widget.dart:10:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\home_page\home_page_widget.dart:16:8 - unused_import
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_widget.dart:53:30 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_widget.dart:63:9 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\home_page\home_page_widget.dart:67:32 - use_build_context_synchronously
+warning - Unused import: '/auth/base_auth_user_provider.dart'. Try removing the import directive - lib\pages\login\login_model.dart:1:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\login\login_model.dart:2:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\login\login_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\login\login_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\login\login_model.dart:6:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\login\login_model.dart:7:8 - unused_import
+warning - Unused import: 'package:auto_size_text/auto_size_text.dart'. Try removing the import directive - lib\pages\login\login_model.dart:10:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\login\login_model.dart:12:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\login\login_model.dart:13:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\login\login_model.dart:14:8 - unused_import
+   info - The import of '/auth/base_auth_user_provider.dart' is unnecessary because all of the used elements are also provided by the import of '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\login\login_widget.dart:1:8 - unnecessary_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\login\login_widget.dart:7:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\login\login_widget.dart:13:8 - unused_import
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\login\login_widget.dart:237:37 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\login\login_widget.dart:407:37 - sized_box_for_whitespace
+   info - The local variable '_shouldSetState' starts with an underscore. Try renaming the variable to not start with an underscore - lib\pages\login\login_widget.dart:610:51 - no_leading_underscores_for_local_identifiers
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\pages\login\login_widget.dart:612:69 - unnecessary_null_comparison
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\pages\login\login_widget.dart:618:69 - unnecessary_null_comparison
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\pages\login\login_widget.dart:635:51 - curly_braces_in_flow_control_structures
+warning - Dead code. Try removing the code, or fixing the code before it so that it can be reached - lib\pages\login\login_widget.dart:635:51 - dead_code
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\login\login_widget.dart:663:70 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\login\login_widget.dart:675:49 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\login\login_widget.dart:679:70 - use_build_context_synchronously
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\pages\login\login_widget.dart:693:49 - curly_braces_in_flow_control_structures
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_language_selector.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:6:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:8:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:10:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:13:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:16:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:17:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_model.dart:18:8 - unused_import
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\mi_equipo\mi_equipo_model.dart:98:46 - unnecessary_non_null_assertion
+   info - Use 'isEmpty' instead of 'length' to test whether the collection is empty. Try rewriting the expression to use 'isEmpty' - lib\pages\mi_equipo\mi_equipo_model.dart:106:9 - prefer_is_empty
+   info - Use 'isNotEmpty' instead of 'length' to test whether the collection is empty. Try rewriting the expression to use 'isNotEmpty' - lib\pages\mi_equipo\mi_equipo_model.dart:117:9 - prefer_is_empty
+warning - The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement - lib\pages\mi_equipo\mi_equipo_model.dart:130:23 - unnecessary_null_comparison
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_widget.dart:10:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\mi_equipo\mi_equipo_widget.dart:16:8 - unused_import
+warning - The value of the local variable 'columnUsersRecord' isn't used. Try removing the variable or using it - lib\pages\mi_equipo\mi_equipo_widget.dart:136:23 - unused_local_variable
+warning - The value of the local variable 'columnUsersRecord' isn't used. Try removing the variable or using it - lib\pages\mi_equipo\mi_equipo_widget.dart:166:21 - unused_local_variable
+warning - The value of the local variable 'containerEquiposRecordList' isn't used. Try removing the variable or using it - lib\pages\mi_equipo\mi_equipo_widget.dart:216:51 - unused_local_variable
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\mi_equipo\mi_equipo_widget.dart:855:45 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\mi_equipo\mi_equipo_widget.dart:857:45 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\mi_equipo\mi_equipo_widget.dart:859:33 - use_build_context_synchronously
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:2:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:6:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:7:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:11:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_model.dart:12:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_widget.dart:5:8 - unused_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_widget.dart:6:8 - unnecessary_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_widget.dart:9:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\nav_bar_soccer\nav_bar_soccer_widget.dart:10:8 - unused_import
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:1:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:7:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:9:8 - unused_import
+warning - Unused import: '/flutter_flow/custom_functions.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:10:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:13:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:16:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\partidos\partidos_model.dart:17:8 - unused_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\partidos\partidos_widget.dart:9:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/backend/backend.dart'. Try removing the import directive - lib\pages\partidos\partidos_widget.dart:13:8 - unnecessary_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\partidos\partidos_widget.dart:16:8 - unused_import
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\partidos\partidos_widget.dart:194:38 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\partidos\partidos_widget.dart:196:45 - unnecessary_non_null_assertion
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\partidos\partidos_widget.dart:199:45 - unnecessary_non_null_assertion
+   info - The import of '/auth/base_auth_user_provider.dart' is unnecessary because all of the used elements are also provided by the import of '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:1:8 - unnecessary_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:6:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:8:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\registro\registro_model.dart:9:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:11:8 - unused_import
+   info - The import of 'registro_widget.dart' is unnecessary because all of the used elements are also provided by the import of '/index.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:12:8 - unnecessary_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:15:8 - unused_import
+warning - Unused import: 'package:flutter/services.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:16:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:17:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\registro\registro_model.dart:18:8 - unused_import
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_model.dart:188:21 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_model.dart:190:21 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_model.dart:192:9 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:218:27 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:220:40 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:221:35 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:222:33 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:224:40 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:225:35 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:226:33 - invalid_null_aware_operator
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_model.dart:229:33 - use_build_context_synchronously
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:260:26 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:261:26 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:262:29 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:263:26 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\registro\registro_model.dart:264:29 - invalid_null_aware_operator
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_model.dart:268:7 - use_build_context_synchronously
+   info - The import of '/auth/base_auth_user_provider.dart' is unnecessary because all of the used elements are also provided by the import of '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\registro\registro_widget.dart:1:8 - unnecessary_import
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\registro\registro_widget.dart:9:8 - unnecessary_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\registro\registro_widget.dart:11:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\registro\registro_widget.dart:17:8 - unused_import
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_widget.dart:333:53 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_widget.dart:362:41 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_widget.dart:443:43 - use_build_context_synchronously
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\registro\registro_widget.dart:542:39 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\registro\registro_widget.dart:717:39 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\registro\registro_widget.dart:898:39 - sized_box_for_whitespace
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\registro\registro_widget.dart:1080:41 - sized_box_for_whitespace
+   info - The local variable '_shouldSetState' starts with an underscore. Try renaming the variable to not start with an underscore - lib\pages\registro\registro_widget.dart:1292:49 - no_leading_underscores_for_local_identifiers
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\pages\registro\registro_widget.dart:1348:53 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_widget.dart:1364:49 - use_build_context_synchronously
+   info - Statements in an if should be enclosed in a block. Try wrapping the statement in a block - lib\pages\registro\registro_widget.dart:1373:47 - curly_braces_in_flow_control_structures
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\registro\registro_widget.dart:1473:51 - use_build_context_synchronously
+warning - Unused import: '/auth/firebase_auth/auth_util.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:1:8 - unused_import
+warning - Unused import: '/flutter_flow/ff_builtin_enums.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:3:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_drop_down.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:4:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_icon_button.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:5:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_theme.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:6:8 - unused_import
+warning - Unused import: '/flutter_flow/flutter_flow_widgets.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:8:8 - unused_import
+warning - Unused import: 'dart:ui'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:10:8 - unused_import
+warning - Unused import: '/custom_code/actions/index.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:11:8 - unused_import
+warning - Unused import: '/custom_code/widgets/index.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:12:8 - unused_import
+warning - Unused import: 'package:cloud_firestore/cloud_firestore.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:14:8 - unused_import
+warning - Unused import: 'package:flutter/foundation.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:16:8 - unused_import
+warning - Unused import: 'package:flutter/scheduler.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:18:8 - unused_import
+warning - Unused import: 'package:google_fonts/google_fonts.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:19:8 - unused_import
+warning - Unused import: 'package:provider/provider.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_model.dart:20:8 - unused_import
+warning - The operand can't be 'null', so the condition is always 'true'. Remove the condition - lib\pages\reservacancha\reservacancha_model.dart:73:27 - unnecessary_null_comparison
+warning - The '!' will have no effect because the receiver can't be null. Try removing the '!' operator - lib\pages\reservacancha\reservacancha_model.dart:73:53 - unnecessary_non_null_assertion
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\reservacancha\reservacancha_model.dart:74:38 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\reservacancha\reservacancha_model.dart:76:41 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\reservacancha\reservacancha_model.dart:78:43 - invalid_null_aware_operator
+warning - The receiver can't be null, so the null-aware operator '?.' is unnecessary. Try replacing the operator '?.' with '.' - lib\pages\reservacancha\reservacancha_model.dart:80:38 - invalid_null_aware_operator
+   info - The import of 'dart:ui' is unnecessary because all of the used elements are also provided by the import of 'package:flutter/material.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_widget.dart:8:8 - unnecessary_import
+   info - The import of 'package:cloud_firestore/cloud_firestore.dart' is unnecessary because all of the used elements are also provided by the import of '/flutter_flow/flutter_flow_util.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_widget.dart:12:8 - unnecessary_import
+warning - Unused import: 'package:flutter/foundation.dart'. Try removing the import directive - lib\pages\reservacancha\reservacancha_widget.dart:13:8 - unused_import
+   info - The local variable '_datePickedDate' starts with an underscore. Try renaming the variable to not start with an underscore - lib\pages\reservacancha\reservacancha_widget.dart:235:45 - no_leading_underscores_for_local_identifiers
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\reservacancha\reservacancha_widget.dart:289:70 - use_build_context_synchronously
+warning - The operand can't be 'null', so the condition is always 'true'. Remove the condition - lib\pages\reservacancha\reservacancha_widget.dart:553:54 - unnecessary_null_comparison
+   info - Use a 'SizedBox' to add whitespace to a layout. Try using a 'SizedBox' rather than a 'Container' - lib\pages\reservacancha\reservacancha_widget.dart:557:21 - sized_box_for_whitespace
+warning - The operand can't be 'null', so the condition is always 'true'. Remove the condition - lib\pages\reservacancha\reservacancha_widget.dart:567:54 - unnecessary_null_comparison
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\reservacancha\reservacancha_widget.dart:576:46 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\reservacancha\reservacancha_widget.dart:581:60 - use_build_context_synchronously
+   info - Don't use 'BuildContext's across async gaps. Try rewriting the code to not use the 'BuildContext', or guard the use with a 'mounted' check - lib\pages\reservacancha\reservacancha_widget.dart:586:53 - use_build_context_synchronously
+   info - The import of 'dart:async' is unnecessary because all of the used elements are also provided by the import of 'package:flutter_test/flutter_test.dart'. Try removing the import directive - test\audit_browser_test.dart:4:8 - unnecessary_import
+   info - The import of 'package:go_router/go_router.dart' is unnecessary because all of the used elements are also provided by the import of 'package:soccer_flow/flutter_flow/nav/nav.dart'. Try removing the import directive - test\audit_browser_test.dart:15:8 - unnecessary_import
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:111:9 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:123:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:130:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:132:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:136:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:141:5 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:220:7 - avoid_print
+   info - Don't invoke 'print' in production code. Try using a logging framework - test\audit_browser_test.dart:270:7 - avoid_print
+
+flutter : 529 issues found. (ran in 55.0s)
+At line:2 char:1
++ flutter analyze --no-pub *> audit/evidence/continuation-20261210/anal ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (529 issues found. (ran in 55.0s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

@@ -1,5 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import '../schema/structs/index.dart';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart' show Color, DateTimeRange;
 // Redundant when the data-type schema export already re-exports it.

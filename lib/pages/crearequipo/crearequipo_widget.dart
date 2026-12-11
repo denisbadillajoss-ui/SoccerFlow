@@ -1158,190 +1158,178 @@ class _CrearequipoWidgetState extends State<CrearequipoWidget> {
                                       onPressed: !_model.listo!
                                           ? null
                                           : () async {
-                                              final firestoreBatch =
-                                                  FirebaseFirestore.instance
-                                                      .batch();
-                                              try {
-                                                if (_model.formKey
-                                                            .currentState ==
-                                                        null ||
-                                                    !_model
-                                                        .formKey.currentState!
-                                                        .validate()) {
-                                                  return;
-                                                }
-                                                _model.estadoOperacion =
-                                                    'Esperando la confirmación del guardado. Si no se completa, revisá tu conexión o permisos y reintentá. No crearemos otro equipo.';
-                                                safeSetState(() {});
-                                                _model.perfilGuardar =
-                                                    await UsersRecord
-                                                        .getDocumentOnce(
-                                                            currentUserReference!);
-                                                _model.equiposVerificados =
-                                                    await queryEquiposRecordOnce();
-                                                _model.autorizado = false;
-                                                safeSetState(() {});
-                                                _model.asociacionValida = false;
-                                                safeSetState(() {});
-                                                _model.equiposPropios = [];
-                                                safeSetState(() {});
-                                                for (int loop1Index = 0;
-                                                    loop1Index >= 0;
-                                                    loop1Index++) {
-                                                  final loop$1Items =
-                                                      _model.equiposVerificados;
-                                                  if (loop$1Items == null ||
-                                                      loop1Index >=
-                                                          loop$1Items.length)
-                                                    break;
-                                                  final currentLoop1Item =
-                                                      loop$1Items[loop1Index];
-                                                  if (currentLoop1Item
-                                                          .ownerId ==
-                                                      currentUserUid) {
-                                                    _model.addToEquiposPropios(
-                                                        currentLoop1Item);
-                                                    safeSetState(() {});
-                                                    if (currentLoop1Item
-                                                            .reference ==
-                                                        widget!.equipoRef) {
-                                                      _model.autorizado = true;
-                                                      safeSetState(() {});
-                                                    }
-                                                  }
+                                              if (_model.formKey.currentState ==
+                                                      null ||
+                                                  !_model.formKey.currentState!
+                                                      .validate()) {
+                                                return;
+                                              }
+                                              _model.estadoOperacion =
+                                                  'Esperando la confirmación del guardado. Si no se completa, revisá tu conexión o permisos y reintentá. No crearemos otro equipo.';
+                                              safeSetState(() {});
+                                              _model.perfilGuardar =
+                                                  await UsersRecord
+                                                      .getDocumentOnce(
+                                                          currentUserReference!);
+                                              _model.equiposVerificados =
+                                                  await queryEquiposRecordOnce();
+                                              _model.autorizado = false;
+                                              safeSetState(() {});
+                                              _model.asociacionValida = false;
+                                              safeSetState(() {});
+                                              _model.equiposPropios = [];
+                                              safeSetState(() {});
+                                              for (int loop1Index = 0;
+                                                  loop1Index >= 0;
+                                                  loop1Index++) {
+                                                final loop$1Items =
+                                                    _model.equiposVerificados;
+                                                if (loop$1Items == null ||
+                                                    loop1Index >=
+                                                        loop$1Items.length)
+                                                  break;
+                                                final currentLoop1Item =
+                                                    loop$1Items[loop1Index];
+                                                if (currentLoop1Item.ownerId ==
+                                                    currentUserUid) {
+                                                  _model.addToEquiposPropios(
+                                                      currentLoop1Item);
+                                                  safeSetState(() {});
                                                   if (currentLoop1Item
                                                           .reference ==
-                                                      _model.perfilGuardar
-                                                          ?.equipoRef) {
-                                                    _model.asociacionValida =
-                                                        true;
+                                                      widget!.equipoRef) {
+                                                    _model.autorizado = true;
                                                     safeSetState(() {});
                                                   }
                                                 }
-                                                if (widget!.equipoRef != null) {
-                                                  if (_model.autorizado!) {
-                                                    firestoreBatch.update(
-                                                        widget!.equipoRef!,
-                                                        createEquiposRecordData(
-                                                          nombre: _model
-                                                              .nombreequipoTextController
-                                                              .text,
-                                                          ciudad: _model
-                                                              .ciudadsedeTextController
-                                                              .text,
-                                                          capitan: _model
-                                                              .capitanTextController
-                                                              .text,
-                                                          portero: _model
-                                                              .porteroTextController
-                                                              .text,
-                                                          cantidadMiembros: int
-                                                              .tryParse(_model
-                                                                  .numeroTextController
-                                                                  .text),
-                                                        ));
-                                                    _model.cambiosSinGuardar =
-                                                        false;
-                                                    safeSetState(() {});
+                                                if (currentLoop1Item
+                                                        .reference ==
+                                                    _model.perfilGuardar
+                                                        ?.equipoRef) {
+                                                  _model.asociacionValida =
+                                                      true;
+                                                  safeSetState(() {});
+                                                }
+                                              }
+                                              if (widget!.equipoRef != null) {
+                                                if (_model.autorizado!) {
+                                                  await widget!.equipoRef!.update(
+                                                      createEquiposRecordData(
+                                                    nombre: _model
+                                                        .nombreequipoTextController
+                                                        .text,
+                                                    ciudad: _model
+                                                        .ciudadsedeTextController
+                                                        .text,
+                                                    capitan: _model
+                                                        .capitanTextController
+                                                        .text,
+                                                    portero: _model
+                                                        .porteroTextController
+                                                        .text,
+                                                    cantidadMiembros:
+                                                        int.tryParse(_model
+                                                            .numeroTextController
+                                                            .text),
+                                                  ));
+                                                  _model.cambiosSinGuardar =
+                                                      false;
+                                                  safeSetState(() {});
 
-                                                    context.goNamed(
-                                                        MiEquipoWidget
-                                                            .routeName);
-                                                  } else {
-                                                    _model.estadoOperacion =
-                                                        'El equipo fue eliminado o no tenés permiso para editarlo. Volvé a Mi Equipo.';
-                                                    safeSetState(() {});
-                                                  }
-                                                } else if (_model
-                                                    .asociacionValida!) {
-                                                  _model.estadoOperacion =
-                                                      'Ya tenés un equipo asociado. Podés editarlo desde Mi Equipo.';
-                                                  safeSetState(() {});
-                                                } else if (_model
-                                                        .equiposPropios.length >
-                                                    1) {
-                                                  _model.estadoOperacion =
-                                                      'Hay varios equipos a tu nombre. La administración debe definir el equipo activo; no se creará otro.';
-                                                  safeSetState(() {});
-                                                } else if (_model.equiposPropios
-                                                        .length ==
-                                                    1) {
-                                                  _model.equipoDestino = _model
-                                                      .equiposPropios
-                                                      .firstOrNull
-                                                      ?.reference;
-                                                  safeSetState(() {});
-                                                  await _model
-                                                      .asociarEquipo(context);
+                                                  context.goNamed(
+                                                      MiEquipoWidget.routeName);
                                                 } else {
-                                                  var equiposRecordReference =
-                                                      EquiposRecord.collection
-                                                          .doc(currentUserUid);
-                                                  firestoreBatch.set(
-                                                      equiposRecordReference, {
-                                                    ...createEquiposRecordData(
-                                                      nombre: _model
-                                                          .nombreequipoTextController
-                                                          .text,
-                                                      ciudad: _model
-                                                          .ciudadsedeTextController
-                                                          .text,
-                                                      capitan: _model
-                                                          .capitanTextController
-                                                          .text,
-                                                      portero: _model
-                                                          .porteroTextController
-                                                          .text,
-                                                      cantidadMiembros:
-                                                          int.tryParse(_model
-                                                              .numeroTextController
-                                                              .text),
-                                                      ownerId: currentUserUid,
-                                                    ),
-                                                    ...mapToFirestore(
-                                                      {
-                                                        'created_time': FieldValue
-                                                            .serverTimestamp(),
-                                                      },
-                                                    ),
-                                                  });
-                                                  _model.equipoCreado =
-                                                      EquiposRecord
-                                                          .getDocumentFromData({
-                                                    ...createEquiposRecordData(
-                                                      nombre: _model
-                                                          .nombreequipoTextController
-                                                          .text,
-                                                      ciudad: _model
-                                                          .ciudadsedeTextController
-                                                          .text,
-                                                      capitan: _model
-                                                          .capitanTextController
-                                                          .text,
-                                                      portero: _model
-                                                          .porteroTextController
-                                                          .text,
-                                                      cantidadMiembros:
-                                                          int.tryParse(_model
-                                                              .numeroTextController
-                                                              .text),
-                                                      ownerId: currentUserUid,
-                                                    ),
-                                                    ...mapToFirestore(
-                                                      {
-                                                        'created_time':
-                                                            DateTime.now(),
-                                                      },
-                                                    ),
-                                                  }, equiposRecordReference);
-                                                  _model.equipoDestino = _model
-                                                      .equipoCreado?.reference;
+                                                  _model.estadoOperacion =
+                                                      'El equipo fue eliminado o no tenés permiso para editarlo. Volvé a Mi Equipo.';
                                                   safeSetState(() {});
-                                                  await _model
-                                                      .asociarEquipo(context);
                                                 }
-                                              } finally {
-                                                await firestoreBatch.commit();
+                                              } else if (_model
+                                                  .asociacionValida!) {
+                                                _model.estadoOperacion =
+                                                    'Ya tenés un equipo asociado. Podés editarlo desde Mi Equipo.';
+                                                safeSetState(() {});
+                                              } else if (_model
+                                                      .equiposPropios.length >
+                                                  1) {
+                                                _model.estadoOperacion =
+                                                    'Hay varios equipos a tu nombre. La administración debe definir el equipo activo; no se creará otro.';
+                                                safeSetState(() {});
+                                              } else if (_model
+                                                      .equiposPropios.length ==
+                                                  1) {
+                                                _model.equipoDestino = _model
+                                                    .equiposPropios
+                                                    .firstOrNull
+                                                    ?.reference;
+                                                safeSetState(() {});
+                                                await _model
+                                                    .asociarEquipo(context);
+                                              } else {
+                                                var equiposRecordReference =
+                                                    EquiposRecord.collection
+                                                        .doc(currentUserUid);
+                                                await equiposRecordReference
+                                                    .set({
+                                                  ...createEquiposRecordData(
+                                                    nombre: _model
+                                                        .nombreequipoTextController
+                                                        .text,
+                                                    ciudad: _model
+                                                        .ciudadsedeTextController
+                                                        .text,
+                                                    capitan: _model
+                                                        .capitanTextController
+                                                        .text,
+                                                    portero: _model
+                                                        .porteroTextController
+                                                        .text,
+                                                    cantidadMiembros:
+                                                        int.tryParse(_model
+                                                            .numeroTextController
+                                                            .text),
+                                                    ownerId: currentUserUid,
+                                                  ),
+                                                  ...mapToFirestore(
+                                                    {
+                                                      'created_time': FieldValue
+                                                          .serverTimestamp(),
+                                                    },
+                                                  ),
+                                                });
+                                                _model.equipoCreado =
+                                                    EquiposRecord
+                                                        .getDocumentFromData({
+                                                  ...createEquiposRecordData(
+                                                    nombre: _model
+                                                        .nombreequipoTextController
+                                                        .text,
+                                                    ciudad: _model
+                                                        .ciudadsedeTextController
+                                                        .text,
+                                                    capitan: _model
+                                                        .capitanTextController
+                                                        .text,
+                                                    portero: _model
+                                                        .porteroTextController
+                                                        .text,
+                                                    cantidadMiembros:
+                                                        int.tryParse(_model
+                                                            .numeroTextController
+                                                            .text),
+                                                    ownerId: currentUserUid,
+                                                  ),
+                                                  ...mapToFirestore(
+                                                    {
+                                                      'created_time':
+                                                          DateTime.now(),
+                                                    },
+                                                  ),
+                                                }, equiposRecordReference);
+                                                _model.equipoDestino = _model
+                                                    .equipoCreado?.reference;
+                                                safeSetState(() {});
+                                                await _model
+                                                    .asociarEquipo(context);
                                               }
 
                                               safeSetState(() {});

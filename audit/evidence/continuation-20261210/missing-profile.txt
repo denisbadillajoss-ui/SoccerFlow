@@ -1,0 +1,71 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Missing profile MiEquipo offers recovery without blocking
+
+Warning: A call to tap() with finder "Found 1 widget with text "Completar perfil" (ignoring all but first): [
+  Text("Completar perfil", debugLabel: ((((englishLike labelLarge 2014).merge(blackMountainView labelLarge)).copyWith).merge(unknown)).copyWith, inherit: false, color: Color(alpha: 1.0000, red: 1.0000, green: 1.0000, blue: 1.0000, colorSpace: ColorSpace.sRGB), family: Roboto, size: 14.0, weight: 500, baseline: alphabetic, decoration: TextDecoration.none, overflow: ellipsis, textScaleFactor: 1.0, maxLines: 1, dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(81.4, 290.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#418b1 relayoutBoundary=up2
+The hit test result at that offset is: HitTestResult(HitTestEntry<HitTestTarget>#9be45(TextSpan(debugLabel: ((englishLike bodyMedium 2014).merge(blackMountainView bodyMedium)).merge(unknown), inherit: false, color: Color(alpha: 1.0000, red: 0.0824, green: 0.2745, blue: 0.3020, colorSpace: ColorSpace.sRGB), family: InterTight_600, familyFallback: [InterTight], size: 18.0, weight: 600, letterSpacing: 0.0, baseline: alphabetic, decoration: TextDecoration.none, "Ya hay una sesión activa")), RenderParagraph#a0931@Offset(56.0, 2.0), RenderFlex#32aa2@Offset(56.0, 2.0), RenderFlex#34b20@Offset(56.0, 2.0), RenderPadding#22112@Offset(80.0, 26.0), RenderPadding#77aba@Offset(80.0, 26.0), RenderDecoratedBox#4b203@Offset(80.0, 26.0), RenderConstrainedBox#d59ef@Offset(80.0, 26.0), RenderFlex#bddbb@Offset(80.0, 234.0), RenderPadding#fa821@Offset(80.0, 234.0), RenderDecoratedBox#cdee7@Offset(80.0, 234.0), RenderConstrainedBox#25bb8@Offset(80.0, 234.0), RenderFlex#8cb22@Offset(80.0, 234.0), _RenderSingleChildViewport#3cd71@Offset(80.0, 234.0), RenderIgnorePointer#5535e@Offset(80.0, 234.0), RenderSemanticsAnnotations#e1c01@Offset(80.0, 234.0), RenderPointerListener#e4d82@Offset(80.0, 234.0), RenderSemanticsGestureHandler#6c8f5@Offset(80.0, 234.0), RenderPointerListener#d98fd@Offset(80.0, 234.0), _RenderScrollSemantics#7b50a@Offset(80.0, 234.0), RenderRepaintBoundary#292b1@Offset(80.0, 234.0), RenderCustomPaint#c8b0f@Offset(80.0, 234.0), RenderRepaintBoundary#f98a2@Offset(80.0, 234.0), RenderPadding#117ba@Offset(80.0, 234.0), RenderCustomMultiChildLayoutBox#aec58@Offset(80.0, 290.0), _RenderInkFeatures#49763@Offset(80.0, 290.0), RenderPhysicalModel#6c260@Offset(80.0, 290.0), RenderPointerListener#0aa4c@Offset(80.0, 290.0), RenderSemanticsGestureHandler#e2914@Offset(80.0, 290.0), RenderSemanticsAnnotations#fd8ca@Offset(80.0, 290.0), RenderRepaintBoundary#412c6@Offset(80.0, 290.0), RenderIgnorePointer#e0bf2@Offset(80.0, 290.0), RenderAnimatedOpacity#c0319@Offset(80.0, 290.0), RenderAnimatedOpacity#64ac9@Offset(80.0, 290.0), _RenderColoredBox#ac097@Offset(80.0, 290.0), RenderAnimatedOpacity#d16cc@Offset(80.0, 290.0), RenderIgnorePointer#5888f@Offset(80.0, 290.0), RenderAnimatedOpacity#acb3c@Offset(81.4, 290.0), RenderRepaintBoundary#fe31d@Offset(81.4, 290.0), RenderSemanticsAnnotations#5efd5@Offset(81.4, 290.0), RenderOffstage#389fb@Offset(81.4, 290.0), RenderSemanticsAnnotations#aa8ac@Offset(81.4, 290.0), _RenderTheater#13af1@Offset(81.4, 290.0), RenderAbsorbPointer#7ff82@Offset(81.4, 290.0), RenderPointerListener#03351@Offset(81.4, 290.0), RenderSemanticsAnnotations#4e60b@Offset(81.4, 290.0), RenderSemanticsAnnotations#b3f6d@Offset(81.4, 290.0), RenderSemanticsAnnotations#84f46@Offset(81.4, 290.0), RenderTapRegionSurface#01a84@Offset(81.4, 290.0), RenderSemanticsAnnotations#f7f72@Offset(81.4, 290.0), RenderSemanticsAnnotations#983a3@Offset(81.4, 290.0), RenderSemanticsAnnotations#ce944@Offset(81.4, 290.0), HitTestEntry<HitTestTarget>#749c8(_ReusableRenderView#52209), HitTestEntry<HitTestTarget>#13011(<AutomatedTestWidgetsFlutterBinding>))
+dart-sdk/lib/_internal/js_dev_runtime/patch/core_patch.dart 749:28                get current
+package:flutter_test/src/controller.dart 2165:25                                  [_getElementPoint]
+package:flutter_test/src/controller.dart 1947:12                                  getCenter
+package:flutter_test/src/controller.dart 1080:7                                   tap
+audit_browser_test.dart 98:15                                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+package:stack_trace/src/stack_zone_specification.dart 138:43                      <fn>
+package:stack_trace/src/stack_zone_specification.dart 207:15                      [_run]
+package:stack_trace/src/stack_zone_specification.dart 138:31                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+package:fake_async/fake_async.dart 189:17                                         <fn>
+package:fake_async/fake_async.dart 200:19                                         flushMicrotasks
+package:flutter_test/src/binding.dart 2510:18                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+package:stack_trace/src/stack_zone_specification.dart 138:43                      <fn>
+package:stack_trace/src/stack_zone_specification.dart 207:15                      [_run]
+package:stack_trace/src/stack_zone_specification.dart 138:31                      <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone_root.dart 48:47                                           _rootRunUnary
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 816:35                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+package:stack_trace/src/stack_zone_specification.dart 207:15                      [_run]
+package:stack_trace/src/stack_zone_specification.dart 114:48                      <fn>
+dart-sdk/lib/async/zone_root.dart 35:13                                           _rootRun
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/async/zone.dart 810:35                                               run
+dart-sdk/lib/async/zone.dart 702:7                                                runGuarded
+dart-sdk/lib/async/zone.dart 743:23                                               <fn>
+dart-sdk/lib/async/schedule_microtask.dart 40:34                                  _microtaskLoop
+dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:06 +1: (tearDownAll)
+00:06 +1: All tests passed!

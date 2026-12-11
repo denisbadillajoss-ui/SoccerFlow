@@ -1,0 +1,57 @@
+// REVIEW ONLY. Not deployed. Validate in an isolated environment before approval.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function admin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.rol == 'admin';
+    }
+    match /users/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if signedIn() && resource.data.uid == request.auth.uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.uid == request.auth.uid
+        && (!('rol' in request.resource.data) || request.resource.data.rol == 'user');
+      allow update: if signedIn() && request.auth.uid == uid
+        && (request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['display_name','phone_number','photo_url','equipoRef'])
+          || (!('rol' in resource.data)
+            && request.resource.data.rol == 'jugador'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rol'])));
+      allow delete: if false;
+    }
+    match /equipos/{id} {
+      allow read: if signedIn();
+      allow create: if signedIn() && id == request.auth.uid
+        && request.resource.data.ownerId == request.auth.uid
+        && request.resource.data.cantidadMiembros is int
+        && request.resource.data.cantidadMiembros > 0;
+      allow update: if signedIn() && resource.data.ownerId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['nombre','ciudad','capitan','portero','cantidadMiembros'])
+        && request.resource.data.cantidadMiembros is int
+        && request.resource.data.cantidadMiembros > 0;
+      allow delete: if false;
+    }
+    match /canchas/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+    match /reservas/{id} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      // Keep booking disabled until slot identity and atomic rules are designed and tested.
+      allow write: if false;
+    }
+    match /partidos/{id} {
+      allow read: if signedIn();
+      allow create, update: if admin();
+      allow delete: if false;
+    }
+    match /galeria/{id} {
+      allow read: if signedIn();
+      allow write: if admin();
+    }
+  }
+}

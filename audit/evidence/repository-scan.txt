@@ -1,0 +1,12 @@
+{
+  "filesScanned": 275,
+  "privateSecretFindings": [],
+  "filesWithPublicFirebaseClientKeys": 3,
+  "manifestProject": {
+    "id": "soccer-flow-2micvr",
+    "name": "Soccer Flow",
+    "directory": "soccer_flow"
+  },
+  "manifestFiles": 178,
+  "missingManifestFiles": []
+}

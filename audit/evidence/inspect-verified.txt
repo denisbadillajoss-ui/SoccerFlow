@@ -1,0 +1,39 @@
+node : node:internal/modules/run_main:107
+At line:2 char:1
++ node audit/inspect_browser.mjs 62807 audit/evidence/verified-console. ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (node:internal/modules/run_main:107:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: AggregateError [ECONNREFUSED]: 
+      at internalConnectMultiple (node:net:1492:18)
+      at afterConnectMultiple (node:net:2161:7) {
+    code: 'ECONNREFUSED',
+    [errors]: [
+      Error: connect ECONNREFUSED ::1:62807
+          at createConnectionError (node:net:2124:14)
+          at afterConnectMultiple (node:net:2154:16) {
+        errno: -4078,
+        code: 'ECONNREFUSED',
+        syscall: 'connect',
+        address: '::1',
+        port: 62807
+      },
+      Error: connect ECONNREFUSED 127.0.0.1:62807
+          at createConnectionError (node:net:2124:14)
+          at afterConnectMultiple (node:net:2154:16) {
+        errno: -4078,
+        code: 'ECONNREFUSED',
+        syscall: 'connect',
+        address: '127.0.0.1',
+        port: 62807
+      }
+    ]
+  }
+}
+
+Node.js v24.22.1

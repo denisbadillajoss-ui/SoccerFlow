@@ -74,8 +74,7 @@ class DetallesEquiposModel extends FlutterFlowModel<DetallesEquiposWidget> {
       }
     }
     if (widget!.equipoRef == null) {
-      estado =
-          'No se recibió un datosEquipo.first. Volvé a Equipos para elegir uno.';
+      estado = 'No se recibió un equipo. Volvé a Equipos para elegir uno.';
       updatePage(() {});
     } else if (!encontrado!) {
       estado =
