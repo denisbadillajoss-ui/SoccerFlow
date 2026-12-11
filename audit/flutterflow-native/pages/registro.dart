@@ -151,7 +151,7 @@ class Registro {
                           key: 'qzz8',
                         ),
                         Text(
-                          'Cuenta: ${currentUser.email}',
+                          LanguageText(es: 'Hay una sesión activa en este dispositivo.', en: 'There is an active session on this device.'),
                           style: bodyMedium,
                           color: secondaryText,
                           key: 'xw5s',
@@ -172,8 +172,8 @@ class Registro {
                           translationKey: 'vlnngjho',
                           onTap: () {
                             appState.ultimoCodigoReserva = '';
-          recuperarPerfil = false;
-          Logout(disableAutoNavigate: true);
+                            recuperarPerfil = false;
+                            Logout(disableAutoNavigate: true);
                             uidObjetivo = '';
                             correoObjetivo = '';
                             completarPerfil = false;
@@ -197,7 +197,7 @@ class Registro {
                           translationKey: 'oqungo5r',
                           onTap: () {
                             uidObjetivo = currentUser.uid;
-                            correoObjetivo = currentUser.email;
+                            correoObjetivo = '';
                             mensaje =
                                 'Consultando el perfil de tu cuenta. Si no termina, revisá la conexión o los permisos y reintentá.';
                             FirestoreQuery(
@@ -209,6 +209,9 @@ class Registro {
                               singleDocument: true,
                               outputAs: 'perfilSesion',
                             );
+                            if (perfilSesion.isSet) {
+                              correoObjetivo = perfilSesion.email;
+                            }
                             if (perfilSesion.isSet &&
                                 perfilSesion.display_name.isSet &&
                                 perfilSesion.phone_number.isSet) {
@@ -218,17 +221,23 @@ class Registro {
                               ClearTextField('Contrasena');
                               ClearTextField('Nombre');
                               ClearTextField('Numero');
-                              SetFormField('Correo', correoObjetivo);
                               if (perfilSesion.isSet) {
-                                SetFormField('Nombre', perfilSesion.display_name);
-                                SetFormField('Numero', perfilSesion.phone_number);
+                                SetFormField('Correo', correoObjetivo);
+                                SetFormField(
+                                  'Nombre',
+                                  perfilSesion.display_name,
+                                );
+                                SetFormField(
+                                  'Numero',
+                                  perfilSesion.phone_number,
+                                );
                               }
                               recuperarPerfil = !perfilSesion.isSet;
                               completarPerfil = true;
                               elegirCuenta = false;
                               mensaje =
                                   recuperarPerfil
-                                      ? 'Falta el perfil. Ingresá la contraseña de esta misma cuenta para recuperar el acceso y completar tus datos. No se creará otra cuenta.'
+                                      ? 'Falta el perfil. Ingresá el correo y la contraseña de esta misma cuenta para recuperarlo. Verificaremos que conserve el mismo usuario; no se creará otra cuenta.'
                                       : 'Completá únicamente el perfil de tu cuenta actual. No se creará otra cuenta.';
                             }
                           },
@@ -321,7 +330,7 @@ class Registro {
                             fillColor: secondaryBackground,
                             contentPadding: EdgeInsets.all(16),
                             cursorColor: primary,
-                            readOnly: completarPerfil,
+                            readOnly: completarPerfil && !recuperarPerfil,
                             width: double.infinity,
                             requiredMessage: 'Completá este campo',
                             email: true,
@@ -413,6 +422,7 @@ class Registro {
                               ValidateForm('formRegistro');
                               if (globalProperties.isUserLoggedIn &&
                                   currentUser.uid == uidObjetivo) {
+                                correoObjetivo = Correo.text;
                                 mensaje =
                                     'Verificando el acceso de tu cuenta para recuperar el perfil.';
                                 LoginEmailPassword(
@@ -425,10 +435,10 @@ class Registro {
                                 if (errorRecuperacion.isSet) {
                                   mensaje = errorRecuperacion;
                                 } else {
-                                guardarDatosPerfil(
-                                  nombre: Nombre.text,
-                                  telefono: Numero.text,
-                                );
+                                  guardarDatosPerfil(
+                                    nombre: Nombre.text,
+                                    telefono: Numero.text,
+                                  );
                                 }
                               } else {
                                 elegirCuenta = globalProperties.isUserLoggedIn;

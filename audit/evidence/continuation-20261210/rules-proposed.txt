@@ -1,0 +1,18 @@
+✔ new user can read own missing profile before Create User Document (508.6905ms)
+✔ owner can create and read profile with matching UID (209.172ms)
+✔ user cannot promote own role to admin (45.498ms)
+✔ account creation can initialize jugador once without granting role escalation (49.1379ms)
+✔ user can complete own name and phone without changing identity (21.2348ms)
+✔ cannot read another user private profile (17.7145ms)
+✔ owner can update same team document (35.994ms)
+✔ regular user cannot create official matches (31.8986ms)
+✔ regular user cannot delete gallery images (22.0033ms)
+✔ reservation writes remain blocked while exclusivity is unimplemented (11.4223ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1095.2099

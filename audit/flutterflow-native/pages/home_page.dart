@@ -2,7 +2,6 @@
 class HomePage {
   String estadoClima = 'Consultando el clima…';
   onLoad() {
-    cargarClima();
     FirestoreQuery(
       users,
       where: [FirestoreWhere('uid', '==', currentUser.uid)],
@@ -15,7 +14,9 @@ class HomePage {
         perfilInicial.phone_number == '') {
       snackBar('Completá tu nombre y teléfono para terminar el registro.');
       context.push(Registro(), allowBack: false);
+      return;
     }
+    cargarClima();
   }
 
   abrirMiEquipo({bool paraPartidos}) {
@@ -251,10 +252,7 @@ class HomePage {
                                   ),
                                   translationKey: '1y93ev57',
                                   onTap: () {
-                                    context.push(
-                                      Partidos(),
-                                      outputAs: 'result',
-                                    );
+                                    abrirMiEquipo(paraPartidos: true);
                                   },
                                   name: 'PARTIDOS',
                                   key: 'ro6d',
@@ -286,8 +284,10 @@ class HomePage {
                           ),
                           Text(
                             estadoClima,
-                            onTap: () { cargarClima(); },
                             style: bodyMedium,
+                            onTap: () {
+                              cargarClima();
+                            },
                             key: 'xfn1',
                           ),
                         ],

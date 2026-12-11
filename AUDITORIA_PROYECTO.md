@@ -1,4 +1,4 @@
-# Auditoría de Soccer Flow — 9 de diciembre de 2026
+# Auditoría de Soccer Flow — 9 y 10 de diciembre de 2026
 
 ## Estado y alcance
 
@@ -8,7 +8,7 @@ Original preservado en `main`; correcciones y documentación Git en `fix/soccerf
 
 ## Hallazgos
 
-**25 hallazgos: 12 corregidos en configuración nativa, 13 pendientes.** Una propuesta local de reglas no se cuenta como corrección aplicada. Los diagnósticos del analizador se informan por separado.
+**30 hallazgos: 17 corregidos en configuración nativa, 13 pendientes.** Una propuesta local de reglas no se cuenta como corrección aplicada a producción. Los diagnósticos del analizador se informan por separado.
 
 | ID | Gravedad | Problema | Resultado y archivos afectados |
 |---|---|---|---|
@@ -28,7 +28,7 @@ Original preservado en `main`; correcciones y documentación Git en `fix/soccerf
 | A14 | Alta | Todo autenticado puede modificar/borrar galeria | Pendiente: reglas galeria; propuesta requiere admin |
 | A15 | Alta | Sin turnos ni flujo válido de escritura de reservas | Bloqueado por decisiones y exclusividad; confirmar sigue deshabilitado |
 | A16 | Media | Sin integrantes reales ni asociación opcional partido-reserva | Pendiente de modelo; cantidadMiembros no representa jugadores individuales |
-| A17 | Alta | Algunas consultas/escrituras no tienen rama explícita de error | Pendiente: fallos pueden dejar estado de carga; no equivale a lista vacía |
+| A17 | Alta | Algunas consultas/escrituras no tienen rama explícita de error | Pendiente: fallos pueden dejar estado de carga; al cambiar cuentas se observaron consultas anteriores con permiso denegado. Revisar cancelación y error visible; no equivale a lista vacía |
 | A18 | Alta | ID equipo=UID evita otro ID pero set no garantiza exclusividad concurrente | Pendiente: reglas create/update y concurrencia; no se afirma protección completa |
 | A19 | Media | Descarte se confirma con botón visible, no con atrás del dispositivo | Pendiente de configuración nativa y prueba en dispositivo |
 | A20 | Media | Advertencias/obsolescencias/código generado sin usar | Pendiente; no se reescribió masivamente el generador |
@@ -37,6 +37,11 @@ Original preservado en `main`; correcciones y documentación Git en `fix/soccerf
 | A23 | Media | Inicio exportado usa /homePage, pero NavBarSoccer comparaba solo / | Corregido: reconocer ambas rutas para sección activa y evitar navegar al mismo inicio. Componente nativo y exportación |
 | A24 | Alta | Lote de guardar equipo hacía commit después de asociar/navegar; edición también podía navegar antes de confirmar | Corregido: escritura nativa esperada, luego asociación/lectura y navegación. Se quitó el envoltorio BatchFirestoreWrites, sin cambiar ID ni documento editado. crearequipo |
 | A25 | Alta | Recuperación intentaba precargar nombre/teléfono desde perfilSesion nulo | Corregido: precargar solo si existe documento; si falta, conservar campos vacíos y flujo de recuperación de la misma cuenta. Registro |
+| A26 | Alta | MiEquipo retenía datos anteriores al guardar: volver a la misma ruta conserva su estado y no repite onLoad | Corregido: consultas nativas en vivo del perfil/equipos con On Data Change que vuelve a consultar datos; creación y edición verificadas al regresar |
+| A27 | Alta | Recuperación precargaba correo desde currentUserEmail, que puede conservar un perfil anterior, y dejaba ese campo bloqueado | Corregido: leer correo solo del perfil consultado por UID; si falta, solicitar correo/contraseña explícitamente y verificar el mismo UID antes de guardar. Nunca repetir Create Account |
+| A28 | Alta | MiEquipo leía documento inexistente con getDocumentOnce, que falla al convertir snapshot nulo | Corregido: consulta por UID, lista de estado no persistida filtrada por referencia exacta users/{UID}, estado de perfil faltante y acción de recuperación; limpieza al salir |
+| A29 | Media | Validar perfil en HomePage esperaba primero la API del clima | Corregido: consultar/validar perfil antes; si falta, ir a Registro y terminar esa cadena; clima después del perfil válido |
+| A30 | Media | Partidos de Home abría la agenda general sin contexto del equipo propio | Corregido: reutilizar abrirMiEquipo(paraPartidos: true), abrir DetallesEquipos con su referencia u ofrecer crear si no tiene equipo |
 
 ## Registro: causa y corrección
 
@@ -48,9 +53,13 @@ Configurado/guardado: sin sesión valida nombre/teléfono/correo/contraseña, Cr
 
 Recuperar sigue bloqueado con las reglas exportadas hasta aprobar A10. Propuesta: GET propio autorizado por ruta, incluso inexistente. Email está declarado en FlutterFlow y probado en Auth Emulator; no se verificó su habilitación en consola de producción. No se crearon cuentas de prueba de producción.
 
+La continuación encontró además que la acción nativa Create Account conservaba una actualización adicional `rol: jugador`, visible en el código exportado aunque no en la proyección textual de esa acción. La propuesta inicial la rechazaba. Se ajustó **solo la propuesta local** para permitir inicializar jugador una vez si no existía rol; permanece prohibida la promoción a admin. Sus diez pruebas directas pasan. Las reglas originales de FlutterFlow/Firebase no fueron modificadas.
+
+Con esa propuesta, pasaron registro nuevo (Auth/perfil con mismo UID), recuperación sin repetir Create Account y creación/edición del mismo equipo. La recuperación ya no usa correo de un documento global posiblemente anterior. Si se ingresan credenciales de otra cuenta, el guardado se detiene por diferencia de UID y no sobrescribe su perfil. MiEquipo también maneja un perfil ausente sin convertir un snapshot inexistente.
+
 ## MiEquipo y distribución
 
-MiEquipo ya usaba `Expanded(ListView(...))`, NavBarSoccer como hermano inferior y SafeArea en el estado recibido. Se conservó. Nombre puede crecer y controles se desplazan. No se atribuye aquí una corrección nueva de overflow de MiEquipo que ya estaba implementada; **1 estructura de overflow corregida en esta auditoría: Login**.
+MiEquipo ya usaba `Expanded(ListView(...))`, NavBarSoccer como hermano inferior y SafeArea en el estado recibido. Se conservó al conectar las consultas en vivo. Nombre puede crecer y controles se desplazan. No se atribuye aquí una corrección nueva de overflow de MiEquipo que ya estaba implementada; **1 estructura de overflow corregida en esta auditoría: Login**.
 
 Previews en `audit/evidence/canvas` son canvas, sin resolver consultas/sesión y pueden ocultar contenido condicional. Las pruebas de navegador ejecutan widgets reales y calculan layout con Firebase local; están diferenciadas en el informe. Se conservaron paleta, fuentes, logo, iconos, textos salvo errores y distribución general. Sin páginas/componentes nuevos.
 
@@ -95,7 +104,7 @@ Colección y página existentes consultan partidos reales y filtran por equipo l
 |---|---|---|
 | Login | Auth, Registro, error real | Acceso reemplaza historial |
 | Registro | Crear/completar/recuperar perfil; elegir cuenta | Login, con aviso de cierre si hay sesión |
-| HomePage | Canchas, Equipos, MiEquipo, Partidos, clima/reintento | Raíz privada / NavBarSoccer |
+| HomePage | Canchas, Equipos, MiEquipo, Partidos → detalle propio u ofrecer crear; clima/reintento | Raíz privada / NavBarSoccer |
 | Equipos | Búsqueda exacta, detalle seleccionado, MiEquipo | HomePage / NavBarSoccer |
 | DetallesEquipos | Equipo seleccionado, agenda filtrada; unir explica falta de modelo de aprobación | safePop / raíz segura |
 | MiEquipo | Crear, editar propietario, partidos, reintentar, idioma, cerrar sesión | HomePage / NavBarSoccer |

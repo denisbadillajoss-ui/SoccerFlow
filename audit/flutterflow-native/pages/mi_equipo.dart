@@ -5,6 +5,7 @@ class MiEquipo {
   bool perfilDisponible = false;
   bool tieneReferencia = false;
   List<equipos> equipoActual;
+  List<users> perfilesConsultados;
   String estado = 'Consultando tu equipo…';
   onLoad() {
     cargarEquipo();
@@ -16,13 +17,21 @@ class MiEquipo {
     perfilDisponible = false;
     tieneReferencia = false;
     equipoActual.clear();
+    perfilesConsultados.clear();
     estado =
         'Consultando tu equipo… Si la consulta no termina, revisá la conexión o los permisos y reintentá.';
-    FirestoreRead(users, currentUser.ref, outputAs: 'perfilActual');
-    if (perfilActual.equipoRef.isSet) {
+    FirestoreQuery(users, where: [FirestoreWhere('uid', '==', currentUser.uid)], singleTimeQuery: true, outputAs: 'perfilesEncontrados');
+    perfilesConsultados = perfilesEncontrados;
+    perfilesConsultados = perfilesConsultados.where((e) => (DocumentReferenceOf(e)) == currentUser.ref);
+    if ((Count(perfilesConsultados)) == 0) {
+      estado = 'Falta completar el perfil de tu cuenta para asociar un equipo.';
+      consultaCompleta = true;
+      return;
+    }
+    if (perfilesConsultados.first.equipoRef.isSet) {
       tieneReferencia = true;
     }
-    if (perfilActual.isSet) {
+    if ((Count(perfilesConsultados)) > 0) {
       perfilDisponible = true;
       estado = 'Todavía no tenés un equipo asociado.';
     } else {
@@ -34,7 +43,7 @@ class MiEquipo {
       outputAs: 'equiposConsultados',
     );
     for (final item in equiposConsultados) {
-      if ((DocumentReferenceOf(item)) == perfilActual.equipoRef) {
+      if ((DocumentReferenceOf(item)) == perfilesConsultados.first.equipoRef) {
         equipoActual.add(item);
         tieneEquipo = true;
         estado = '';
@@ -81,11 +90,15 @@ class MiEquipo {
       key: 'ql6p',
     ),
     body: Column(
+      query: FirestoreQuery(users, where: [FirestoreWhere('uid', '==', currentUser.uid)], singleDocument: true, hideOnEmpty: false),
+      onDataChange: () { cargarEquipo(); },
       children: [
         Expanded(
           ListView(
             children: [
               Container(
+                query: FirestoreQuery(equipos),
+                onDataChange: () { cargarEquipo(); },
                 padding: EdgeInsets.all(16),
                 child: Row(
                   children: [
@@ -307,6 +320,7 @@ class MiEquipo {
                       perfilDisponible = false;
                       estado = '';
                       equipoActual.clear();
+                      perfilesConsultados.clear();
                       tieneReferencia = false;
                       appState.ultimoCodigoReserva = '';
                       Logout(disableAutoNavigate: true);

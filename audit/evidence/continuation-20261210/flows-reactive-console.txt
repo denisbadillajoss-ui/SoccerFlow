@@ -1,0 +1,91 @@
+Dart test runner browser host running
+Null check operator used on a null value
+host.dart.js 15409:12  main_closure.call$0
+host.dart.js 4089:16   StaticClosure._rootRun
+host.dart.js 10850:39  _CustomZone.run$1$1
+host.dart.js 4190:88   Object.runZonedGuarded
+host.dart.js 7282:9    main
+host.dart.js 16464:7   <fn>
+host.dart.js 16445:7   <fn>
+host.dart.js 16458:5   dartProgram
+host.dart.js 16467:3   <fn>
+
+Starting suite http://localhost:62607/audit_browser_test.html
+Appended iframe with src http://localhost:62607/audit_browser_test.html#%7B%22metadata%22:%7B%22testOn%22:%22browser%22,%22timeout%22:%7B%22duration%22:90000000,%22scaleFactor%22:null%7D,%22skip%22:null,%22skipReason%22:null,%22verboseTrace%22:null,%22chainStackTraces%22:true,%22retry%22:null,%22tags%22:%5B%5D,%22onPlatform%22:%5B%5D,%22forTag%22:%7B%7D,%22languageVersionComment%22:null%7D,%22browser%22:%22chrome%22%7D
+Injecting <script> tag. Using callback.
+DDC is about to load 1/2 scripts with pool size = 1000
+DDC is about to load 1277/1277 scripts with pool size = 1000
+Starting application from main method in: org-dartlang-app:///main.dart.
+registerExtension() from dart:developer is only supported in build/run/test environments where the developer event method hooks have been set by package:dwds v11.1.0 or higher.
+Injecting <script> tag. Using callback.
+DDC is about to load 1/2 scripts with pool size = 1000
+DDC is about to load 1277/1277 scripts with pool size = 1000
+Starting application from main method in: org-dartlang-app:///main.dart.
+registerExtension() from dart:developer is only supported in build/run/test environments where the developer event method hooks have been set by package:dwds v11.1.0 or higher.
+Font manifest does not exist at `assets/FontManifest.json` - ignoring.
+Connecting channel for suite http://localhost:62607/audit_browser_test.html
+AUDIT: initialize demo Firebase
+TrustedTypes available. Creating policy: flutterfire-firebase_core
+Initializing Firebase firebase_core
+TrustedTypes available. Creating policy: flutterfire-firebase_auth
+Initializing Firebase firebase_auth
+TrustedTypes available. Creating policy: flutterfire-firebase_firestore
+Initializing Firebase firebase_firestore
+AUDIT: connect auth emulator
+WARNING: You are using the Auth Emulator, which is intended for local testing only.  Do not use with production credentials.
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+AUDIT signup UID: auth=Qh07OeIiEuoLQ0ikciXQfhNO0Ouk, global=Qh07OeIiEuoLQ0ikciXQfhNO0Ouk, ref=users/Qh07OeIiEuoLQ0ikciXQfhNO0Ouk
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+dart.developer.log Object
+dart.developer.log Object
+dart.developer.log Object

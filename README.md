@@ -37,6 +37,8 @@ flutter run -d chrome --target audit/main_demo.dart
 
 La entrada demo usa exclusivamente `demo-soccerflow-audit`, Auth local `9099`, Firestore local `8080`, sin ejecutar la inicialización de producción. Las reglas son las exportadas: algunos recorridos fallan por los problemas documentados.
 
+La entrada conserva la sesión demo al recargar. Para reiniciarla explícitamente, agregar `--dart-define=AUDIT_RESET_SESSION=true`. La recarga completa de pestaña queda pendiente de prueba interactiva; no confundirla con reabrir una pantalla.
+
 ## Pruebas
 
 ```sh
@@ -64,7 +66,11 @@ Otra terminal PowerShell:
 $env:AUDIT_FIRESTORE_PORT='8081'
 $env:AUDIT_AUTH_PORT='9098'
 node --test --test-concurrency=1 audit/firestore_rules.test.mjs
+flutter test --platform chrome test/audit_browser_test.dart --dart-define=AUDIT_PROPOSED_RULES=true --reporter expanded --timeout 90s
+flutter run -d chrome --target audit/main_demo.dart --dart-define=AUDIT_PROPOSED_RULES=true
 ```
+
+Resultado al 10 de diciembre de 2026: **139 casos automatizados, 132 aprobados y 7 fallidos**. Los siete fallos pertenecen a las reglas originales exportadas (6 directos y 1 registro en UI). Con la propuesta local pasan 109 casos de navegador y 10 de reglas. Web compila; análisis: 0 errores, 323 warnings y 206 info. Android no compila por ausencia de SDK. Hay 6 escenarios funcionales pendientes detallados en el informe; no se declara la app lista para producción.
 
 ## Estructura y funcionalidades
 
@@ -82,6 +88,8 @@ node --test --test-concurrency=1 audit/firestore_rules.test.mjs
 | `audit` | Herramientas, evidencia, propuesta y snapshot nativo |
 
 Acceso/registro, equipos propios y seleccionados, búsqueda exacta, agenda de partidos, canchas, galería y clima Open-Meteo de Naranjo son los módulos existentes. La reserva completa y editar equipos dependen de desbloqueos indicados en la auditoría.
+
+La continuación corrigió recuperación de perfil por el mismo UID, correo retenido de otra sesión, estado de perfil ausente, actualización de MiEquipo tras crear/editar y Partidos de Home hacia el equipo propio. Crear/editar el mismo equipo y cambiar de cuenta se probaron con emuladores y la propuesta local. El inventario registra 30 hallazgos: 17 corregidos en configuración nativa y 13 pendientes. Las reglas propuestas siguen sin desplegarse y confirmar reservas permanece deshabilitado.
 
 ## Sincronización con FlutterFlow
 

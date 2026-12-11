@@ -1,0 +1,20 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Flow new registration must complete UID profile before Home
+AUDIT signup UID: auth=VcLSPLPz5jDOKYRc5FcJ2W5wqt9e, global=VcLSPLPz5jDOKYRc5FcJ2W5wqt9e, ref=users/VcLSPLPz5jDOKYRc5FcJ2W5wqt9e
+00:06 +1: Team create edit and reload preserves document identity
+00:16 +1 -1: Team create edit and reload preserves document identity [E]
+  Test failed. See exception logs above.
+  The test description was: Team create edit and reload preserves document identity
+  
+00:16 +1 -1: Recovery missing profile preserves authenticated UID
+00:24 +2 -1: (tearDownAll)
+00:24 +2 -1: Some tests failed.
+
+Failing tests:
+  test\audit_browser_test.dart: Team create edit and reload preserves document identity

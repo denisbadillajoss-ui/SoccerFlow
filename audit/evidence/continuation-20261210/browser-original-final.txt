@@ -1,0 +1,54 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Flow Login credentials then logout protects private route
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(users): [cloud_firestore/permission-denied] 
+Null value error. for 'list' @ L6
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+Error querying CollectionReference<Map<String, dynamic>>(equipos): [cloud_firestore/permission-denied] 
+false for 'list' @ L13
+AUDIT logout: global=null, routerUser=null
+00:14 +1: Flow active session continues without overwriting profile
+00:19 +2: Flow active session explicitly logs out to register another
+00:23 +3: Flow registration invalid fields creates no account
+00:26 +4: Flow new registration must complete UID profile before Home
+00:29 +4 -1: Flow new registration must complete UID profile before Home [E]
+  Test failed. See exception logs above.
+  The test description was: Flow new registration must complete UID profile before Home
+  
+AUDIT signup UID: auth=I56ZPvQv446O5g8Ap4nDioCjYlML, global=I56ZPvQv446O5g8Ap4nDioCjYlML, ref=users/I56ZPvQv446O5g8Ap4nDioCjYlML
+  Test failed. See exception logs above.
+  The test description was: Flow new registration must complete UID profile before Home
+  
+00:30 +4 -1: Flow duplicate email displays error without creating session
+00:34 +5 -1: Flow invalid credentials stay on Login with real error
+00:37 +6 -1: Flow MiEquipo long name small screen and navigation icons
+00:43 +7 -1: Flow selected team search details and return
+00:50 +8 -1: (tearDownAll)
+00:50 +8 -1: Some tests failed.
+
+Failing tests:
+  test\audit_browser_test.dart: Flow new registration must complete UID profile before Home

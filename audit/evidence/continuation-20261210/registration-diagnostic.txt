@@ -1,0 +1,11 @@
+00:00 +0: loading C:/Users/Admin/AppData/Local/FlutterFlow/agent-workspaces/SoccerFlow-audit-20261209/test/audit_browser_test.dart
+00:00 +0: (setUpAll)
+AUDIT: initialize demo Firebase
+AUDIT: connect auth emulator
+AUDIT: connect Firestore emulator
+AUDIT: create local fixture user
+AUDIT: seed local data
+00:00 +0: Flow new registration must complete UID profile before Home
+AUDIT signup UID: auth=MBINipkpnANB54zM6ZC0ytdNZmPF, global=MBINipkpnANB54zM6ZC0ytdNZmPF, ref=users/MBINipkpnANB54zM6ZC0ytdNZmPF
+00:06 +1: (tearDownAll)
+00:06 +1: All tests passed!
