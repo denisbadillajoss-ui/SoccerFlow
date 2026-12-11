@@ -17,13 +17,15 @@ Future<void> main() async {
   if (Firebase.app().options.projectId != 'demo-soccerflow-audit') {
     throw StateError('Solo se permite el proyecto demo local');
   }
-  await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', 9099);
-  FirebaseFirestore.instance.useFirestoreEmulator('127.0.0.1', 8080);
+  const proposed = bool.fromEnvironment('AUDIT_PROPOSED_RULES');
+  const resetSession = bool.fromEnvironment('AUDIT_RESET_SESSION');
+  await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', proposed ? 9098 : 9099);
+  FirebaseFirestore.instance.useFirestoreEmulator('127.0.0.1', proposed ? 8081 : 8080);
   FirebaseFirestore.instance.settings = const Settings(persistenceEnabled: false);
-  // Arranca sin sesión; las cuentas que se creen pertenecen al emulador.
-  await FirebaseAuth.instance.signOut();
+  // Keep a demo session across browser reloads. Reset only when explicitly requested.
+  if (resetSession) await FirebaseAuth.instance.signOut();
   final state = FFAppState();
   await state.initializePersistedState();
-  state.ultimoCodigoReserva = '';
+  if (resetSession) state.ultimoCodigoReserva = '';
   runApp(ChangeNotifierProvider.value(value: state, child: MyApp()));
 }

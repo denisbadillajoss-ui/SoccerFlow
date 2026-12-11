@@ -65,6 +65,7 @@ Future<void> open(WidgetTester tester, String route, Size size, {double scale=1,
   tester.view.devicePixelRatio = 1;
   tester.view.viewInsets = FakeViewPadding(bottom: keyboard);
   tester.binding.platformDispatcher.textScaleFactorTestValue=scale;
+  tester.binding.platformDispatcher.defaultRouteNameTestValue=route;
   final notifier = AppStateNotifier.instance;
   notifier.update(SoccerFlowFirebaseUser(FirebaseAuth.instance.currentUser));
   notifier.showSplashImage = false;
@@ -77,7 +78,6 @@ Future<void> open(WidgetTester tester, String route, Size size, {double scale=1,
   final material = tester.widget<MaterialApp>(find.byType(MaterialApp));
   router=material.routerConfig! as GoRouter;
   MyApp.of(tester.element(find.byType(MaterialApp))).setLocale('es');
-  router.go(route);
   await frames(tester);
 }
 
@@ -89,6 +89,7 @@ Future<void> close(WidgetTester tester) async {
   tester.view.resetDevicePixelRatio();
   tester.view.resetViewInsets();
   tester.binding.platformDispatcher.clearTextScaleFactorTestValue();
+  tester.binding.platformDispatcher.clearDefaultRouteNameTestValue();
 }
 
 Future<void> tapText(WidgetTester tester, String text) async {
@@ -101,7 +102,18 @@ Future<void> tapText(WidgetTester tester, String text) async {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  WidgetController.hitTestWarningShouldBeFatal = true;
   GoRouter.optionURLReflectsImperativeAPIs = true;
+  setUp(() {
+    final prior=FlutterError.onError;
+    FlutterError.onError=(details) {
+      if(Firebase.apps.isNotEmpty && Firebase.app().options.projectId==demoProject) {
+        print('AUDIT exception identity: auth=${FirebaseAuth.instance.currentUser?.uid}, global=${currentUser?.uid}, profile=${currentUserDocument?.reference.path}, storedUid=${currentUserDocument?.uid}');
+      }
+      prior?.call(details);
+    };
+    addTearDown(() { FlutterError.onError=prior; });
+  });
   setUpAll(() async {
     final registrar = Registrar();
     FirebaseCoreWeb.registerWith(registrar);
@@ -265,6 +277,32 @@ void main() {
       expect(profile.data()!['phone_number'],'88888888');
     } finally { await close(tester); }
   });
+  testWidgets('Flow duplicate email displays error without creating session', (tester) async {
+    await open(tester,'/registro',const Size(390,844));
+    try {
+      final fields=find.byType(TextFormField);
+      for(var i=0;i<4;i++) {
+        await tester.enterText(fields.at(i),['Registro duplicado','88888888',fixtureEmail,'AuditTest123!'][i]);
+      }
+      await tapText(tester,'Registrarme');
+      expect(FirebaseAuth.instance.currentUser,isNull);
+      expect(currentPath(tester),'/registro');
+      expect(find.textContaining('email is already in use'),findsOneWidget);
+      expect(tester.takeException(),isNull);
+    } finally { await close(tester); }
+  });
+  testWidgets('Flow invalid credentials stay on Login with real error', (tester) async {
+    await open(tester,'/login',const Size(390,844));
+    try {
+      await tester.enterText(find.byType(TextFormField).at(0),fixtureEmail);
+      await tester.enterText(find.byType(TextFormField).at(1),'WrongLocalPassword!');
+      await tapText(tester,'Entrar');
+      expect(FirebaseAuth.instance.currentUser,isNull);
+      expect(currentPath(tester),'/login');
+      expect(find.textContaining('Error:'),findsWidgets);
+      expect(tester.takeException(),isNull);
+    } finally { await close(tester); }
+  });
   testWidgets('Flow MiEquipo long name small screen and navigation icons', (tester) async {
     await tester.runAsync(() => adminWrite('users/$uid',{
       'uid':{'stringValue':uid},'display_name':{'stringValue':'Persona de prueba local'},
@@ -311,7 +349,106 @@ void main() {
       expect(tester.takeException(),isNull);
     } finally { await close(tester); }
   });
+  for(final guard in <List<String>>[
+    ['/detallesEquipos','No se recibió un equipo. Volvé a Equipos para elegir uno.','home'],
+    ['/detallesEquipos?equipoRef=deleted-local-team','El equipo ya no está disponible. Volvé a Equipos para elegir otro.','home'],
+    ['/reservacancha','No se recibió una cancha. Volvé a Canchas para elegir una.','courts'],
+  ]) {
+    testWidgets('Guard ${guard.first} has explanation and safe return', (tester) async {
+      await open(tester,guard[0],const Size(320,568));
+      try {
+        expect(find.text(guard[1]),findsOneWidget);
+        await tester.tap(find.byIcon(Icons.arrow_back)); await frames(tester);
+        expect(currentPath(tester),guard[2]=='home'?isIn(['/','/homePage']):'/canchas');
+        expect(tester.takeException(),isNull);
+      } finally { await close(tester); }
+    });
+  }
   if(proposedRules) {
+    testWidgets('Integration account change and selected team isolation', (tester) async {
+      await open(tester,'/',const Size(390,844));
+      try {
+        final profileA=await tester.runAsync(() => FirebaseFirestore.instance.doc('users/$uid').get());
+        router.go('/registro'); await frames(tester);
+        await tapText(tester,'Cerrar sesión y registrar otra cuenta');
+        expect(FirebaseAuth.instance.currentUser,isNull);
+        final secondEmail='second-${DateTime.now().microsecondsSinceEpoch}@example.test';
+        var fields=find.byType(TextFormField);
+        for(var i=0;i<4;i++) {
+          await tester.enterText(fields.at(i),['Cuenta B local','88888888',secondEmail,'AuditTest123!'][i]);
+        }
+        await tapText(tester,'Registrarme');
+        final secondUid=FirebaseAuth.instance.currentUser!.uid;
+        expect(secondUid,isNot(uid));
+        await tapText(tester,'Partidos');
+        expect(find.text('Todavía no tenés equipo'),findsOneWidget);
+        await tester.tap(find.widgetWithText(TextButton,'Cancelar')); await frames(tester,2);
+        await tester.tap(find.byIcon(Icons.account_circle)); await frames(tester);
+        expect(find.text(longName),findsNothing);
+        await tapText(tester,'Crear Equipo');
+        fields=find.byType(TextFormField);
+        for(var i=0;i<5;i++) {
+          await tester.enterText(fields.at(i),['Equipo exclusivo B','Naranjo','Capitán B','Portero B','7'][i]);
+        }
+        await tapText(tester,'CREAR MI EQUIPO');
+        expect(currentPath(tester),'/miEquipo');
+        expect(find.text('Equipo exclusivo B'),findsOneWidget);
+        await tapText(tester,'Cerrar sesión');
+        await tester.tap(find.widgetWithText(TextButton,'Cerrar sesión')); await frames(tester,15);
+        expect(FirebaseAuth.instance.currentUser,isNull);
+        expect(FFAppState().ultimoCodigoReserva,isEmpty);
+        fields=find.byType(TextFormField);
+        await tester.enterText(fields.at(0),fixtureEmail);
+        await tester.enterText(fields.at(1),'AuditTest123!');
+        await tapText(tester,'Entrar');
+        expect(FirebaseAuth.instance.currentUser?.uid,uid);
+        await tapText(tester,'Partidos');
+        expect(currentPath(tester),'/detallesEquipos');
+        expect(find.text(longName),findsOneWidget);
+        await tester.tap(find.byIcon(Icons.arrow_back)); await frames(tester);
+        await tester.tap(find.byIcon(Icons.account_circle)); await frames(tester);
+        expect(find.text(longName),findsOneWidget);
+        expect(find.text('Equipo exclusivo B'),findsNothing);
+        final afterA=await tester.runAsync(() => FirebaseFirestore.instance.doc('users/$uid').get());
+        expect(afterA!.data(),profileA!.data());
+        await tester.tap(find.byIcon(Icons.sports_soccer)); await frames(tester);
+        const otherName='Otro equipo local para comprobar búsqueda';
+        await tester.enterText(find.byType(TextFormField).first,otherName);
+        await frames(tester,25);
+        await tester.tap(find.byIcon(Icons.search)); await frames(tester);
+        final label=find.byWidgetPredicate((widget) => widget is Text && widget.data==otherName);
+        final card=find.ancestor(of:label,matching:find.byType(InkWell)).first;
+        await tester.ensureVisible(label); await tester.pump();
+        final viewport=find.ancestor(of:card,matching:find.byType(Scrollable)).first;
+        await tester.tapAt(tester.getRect(card).intersect(tester.getRect(viewport)).center);
+        await frames(tester);
+        expect(currentPath(tester),'/detallesEquipos');
+        expect(find.text(otherName),findsOneWidget);
+        expect(find.text(longName),findsNothing);
+        await tester.tap(find.byIcon(Icons.account_circle)); await frames(tester);
+        expect(find.text(longName),findsOneWidget);
+        expect(find.text(otherName),findsNothing);
+        expect(tester.takeException(),isNull);
+      } finally { await close(tester); }
+    });
+    testWidgets('Missing profile MiEquipo offers recovery without blocking', (tester) async {
+      final freshEmail='no-profile-${DateTime.now().microsecondsSinceEpoch}@example.test';
+      await tester.runAsync(() async {
+        final account=await FirebaseAuth.instance.createUserWithEmailAndPassword(email:freshEmail,password:'AuditTest123!');
+        uid=account.user!.uid;
+        fixtureEmail=freshEmail;
+      });
+      await open(tester,'/miEquipo',const Size(320,568));
+      try {
+        expect(find.text('Falta completar el perfil de tu cuenta para asociar un equipo.'),findsOneWidget);
+        await tester.ensureVisible(find.text('Completar perfil')); await tester.pump();
+        expect(currentPath(tester),'/miEquipo');
+        expect(find.text('Completar perfil').hitTestable(),findsOneWidget);
+        await tapText(tester,'Completar perfil');
+        expect(currentPath(tester),'/registro');
+        expect(tester.takeException(),isNull);
+      } finally { await close(tester); }
+    });
     testWidgets('Team create edit and reload preserves document identity', (tester) async {
       final freshEmail='team-${DateTime.now().microsecondsSinceEpoch}@example.test';
       await tester.runAsync(() async {
@@ -352,8 +489,9 @@ void main() {
     testWidgets('Recovery missing profile preserves authenticated UID', (tester) async {
       await open(tester,'/',const Size(390,844));
       try {
+        final missingEmail='missing-${DateTime.now().microsecondsSinceEpoch}@example.test';
         final account=await tester.runAsync(() => FirebaseAuth.instance.createUserWithEmailAndPassword(
-          email:'missing-${DateTime.now().microsecondsSinceEpoch}@example.test',password:'AuditTest123!'));
+          email:missingEmail,password:'AuditTest123!'));
         final missingUid=account!.user!.uid;
         await frames(tester);
         router.go('/registro'); await frames(tester);
@@ -361,6 +499,7 @@ void main() {
         final fields=find.byType(TextFormField);
         await tester.enterText(fields.at(0),'Perfil recuperado local');
         await tester.enterText(fields.at(1),'88888888');
+        await tester.enterText(fields.at(2),missingEmail);
         await tester.enterText(fields.at(3),'AuditTest123!');
         await tapText(tester,'Recuperar perfil');
         expect(tester.takeException(),isNull);
@@ -369,6 +508,30 @@ void main() {
         final profile=await tester.runAsync(() => FirebaseFirestore.instance.doc('users/$missingUid').get());
         expect(profile!.data()!['uid'],missingUid);
         expect(profile.data()!['display_name'],'Perfil recuperado local');
+      } finally { await close(tester); }
+    });
+    testWidgets('Recovery with another account never overwrites its profile', (tester) async {
+      await open(tester,'/',const Size(390,844));
+      try {
+        final before=await tester.runAsync(() => FirebaseFirestore.instance.doc('users/$uid').get());
+        final other=await tester.runAsync(() => FirebaseAuth.instance.createUserWithEmailAndPassword(
+          email:'guard-${DateTime.now().microsecondsSinceEpoch}@example.test',password:'AuditTest123!'));
+        final targetUid=other!.user!.uid;
+        await frames(tester);
+        expect(currentUser?.uid,targetUid);
+        router.go('/registro'); await frames(tester);
+        await tapText(tester,'Continuar con mi cuenta');
+        final fields=find.byType(TextFormField);
+        for(var i=0;i<4;i++) {
+          await tester.enterText(fields.at(i),['No debe guardarse','88888888',fixtureEmail,'AuditTest123!'][i]);
+        }
+        await tapText(tester,'Recuperar perfil');
+        expect(FirebaseAuth.instance.currentUser?.uid,uid);
+        final after=await tester.runAsync(() => FirebaseFirestore.instance.doc('users/$uid').get());
+        expect(after!.data(),before!.data());
+        expect(currentPath(tester),'/registro');
+        expect(find.textContaining('La sesión cambió'),findsOneWidget);
+        expect(tester.takeException(),isNull);
       } finally { await close(tester); }
     });
   }
