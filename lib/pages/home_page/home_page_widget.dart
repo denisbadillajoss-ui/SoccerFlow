@@ -40,7 +40,6 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await _model.cargarClima(context);
       _model.perfilInicial = await queryUsersRecordOnce(
         queryBuilder: (usersRecord) => usersRecord.where(
           'uid',
@@ -62,7 +61,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
         );
 
         context.goNamed(RegistroWidget.routeName);
+
+        return;
       }
+      await _model.cargarClima(context);
     });
 
     WidgetsBinding.instance.addPostFrameCallback((_) => safeSetState(() {}));
@@ -536,8 +538,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                         Expanded(
                                           child: FFButtonWidget(
                                             onPressed: () async {
-                                              context.pushNamed(
-                                                  PartidosWidget.routeName);
+                                              await _model.abrirMiEquipo(
+                                                context,
+                                                paraPartidos: true,
+                                              );
                                             },
                                             text: FFLocalizations.of(context)
                                                 .getText(

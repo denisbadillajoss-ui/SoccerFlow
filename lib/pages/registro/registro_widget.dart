@@ -259,7 +259,13 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           ),
                                     ),
                                     Text(
-                                      'Cuenta: ${currentUserEmail}',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        esText:
+                                            'Hay una sesión activa en este dispositivo.',
+                                        enText:
+                                            'There is an active session on this device.',
+                                      ),
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
@@ -404,8 +410,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                       onPressed: () async {
                                         _model.uidObjetivo = currentUserUid;
                                         safeSetState(() {});
-                                        _model.correoObjetivo =
-                                            currentUserEmail;
+                                        _model.correoObjetivo = '';
                                         safeSetState(() {});
                                         _model.mensaje =
                                             'Consultando el perfil de tu cuenta. Si no termina, revisá la conexión o los permisos y reintentá.';
@@ -419,6 +424,11 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           ),
                                           singleRecord: true,
                                         ).then((s) => s.firstOrNull);
+                                        if (_model.perfilSesion != null) {
+                                          _model.correoObjetivo =
+                                              _model.perfilSesion?.email;
+                                          safeSetState(() {});
+                                        }
                                         if ((_model.perfilSesion != null) &&
                                             (_model.perfilSesion?.displayName !=
                                                     null &&
@@ -449,11 +459,12 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                             _model.numeroTextController
                                                 ?.clear();
                                           });
-                                          safeSetState(() {
-                                            _model.correoTextController?.text =
-                                                _model.correoObjetivo!;
-                                          });
                                           if (_model.perfilSesion != null) {
+                                            safeSetState(() {
+                                              _model.correoTextController
+                                                      ?.text =
+                                                  _model.correoObjetivo!;
+                                            });
                                             safeSetState(() {
                                               _model.nombreTextController
                                                       ?.text =
@@ -476,7 +487,7 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           safeSetState(() {});
                                           _model.mensaje = _model
                                                   .recuperarPerfil!
-                                              ? 'Falta el perfil. Ingresá la contraseña de esta misma cuenta para recuperar el acceso y completar tus datos. No se creará otra cuenta.'
+                                              ? 'Falta el perfil. Ingresá el correo y la contraseña de esta misma cuenta para recuperarlo. Verificaremos que conserve el mismo usuario; no se creará otra cuenta.'
                                               : 'Completá únicamente el perfil de tu cuenta actual. No se creará otra cuenta.';
                                           safeSetState(() {});
                                         }
@@ -892,7 +903,8 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                           focusNode: _model.correoFocusNode,
                                           autofocus: false,
                                           enabled: true,
-                                          readOnly: _model.completarPerfil!,
+                                          readOnly: _model.completarPerfil! &&
+                                              !_model.recuperarPerfil!,
                                           obscureText: false,
                                           decoration: InputDecoration(
                                             isDense: false,
@@ -1424,6 +1436,9 @@ class _RegistroWidgetState extends State<RegistroWidget> {
                                             if (loggedIn &&
                                                 (currentUserUid ==
                                                     _model.uidObjetivo)) {
+                                              _model.correoObjetivo = _model
+                                                  .correoTextController.text;
+                                              safeSetState(() {});
                                               _model.mensaje =
                                                   'Verificando el acceso de tu cuenta para recuperar el perfil.';
                                               safeSetState(() {});

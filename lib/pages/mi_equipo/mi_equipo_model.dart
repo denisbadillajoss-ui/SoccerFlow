@@ -37,10 +37,25 @@ class MiEquipoModel extends FlutterFlowModel<MiEquipoWidget> {
   void updateEquipoActualAtIndex(int index, Function(EquiposRecord) updateFn) =>
       equipoActual[index] = updateFn(equipoActual[index]);
 
+  List<UsersRecord> perfilesConsultados = [];
+  void addToPerfilesConsultados(UsersRecord item) =>
+      perfilesConsultados.add(item);
+  void removeFromPerfilesConsultados(UsersRecord item) =>
+      perfilesConsultados.remove(item);
+  void removeAtIndexFromPerfilesConsultados(int index) =>
+      perfilesConsultados.removeAt(index);
+  void insertAtIndexInPerfilesConsultados(int index, UsersRecord item) =>
+      perfilesConsultados.insert(index, item);
+  void updatePerfilesConsultadosAtIndex(
+          int index, Function(UsersRecord) updateFn) =>
+      perfilesConsultados[index] = updateFn(perfilesConsultados[index]);
+
   String? estado = 'Consultando tu equipo…';
 
   ///  State fields for stateful widgets in this page.
 
+  List<UsersRecord>? columnPreviousSnapshot;
+  List<EquiposRecord>? containerPreviousSnapshot;
   // Model for NavBarSoccer component.
   late NavBarSoccerModel navBarSoccerModel;
 
@@ -56,7 +71,7 @@ class MiEquipoModel extends FlutterFlowModel<MiEquipoWidget> {
 
   /// Action blocks.
   Future cargarEquipo(BuildContext context) async {
-    UsersRecord? perfilActual;
+    List<UsersRecord>? perfilesEncontrados;
     List<EquiposRecord>? equiposConsultados;
 
     consultaCompleta = false;
@@ -69,15 +84,37 @@ class MiEquipoModel extends FlutterFlowModel<MiEquipoWidget> {
     updatePage(() {});
     equipoActual = [];
     updatePage(() {});
+    perfilesConsultados = [];
+    updatePage(() {});
     estado =
         'Consultando tu equipo… Si la consulta no termina, revisá la conexión o los permisos y reintentá.';
     updatePage(() {});
-    perfilActual = await UsersRecord.getDocumentOnce(currentUserReference!);
-    if (perfilActual?.equipoRef != null) {
+    perfilesEncontrados = await queryUsersRecordOnce(
+      queryBuilder: (usersRecord) => usersRecord.where(
+        'uid',
+        isEqualTo: currentUserUid,
+      ),
+    );
+    perfilesConsultados = perfilesEncontrados!.toList().cast<UsersRecord>();
+    updatePage(() {});
+    perfilesConsultados = perfilesConsultados
+        .where((e) => e.reference == currentUserReference)
+        .toList()
+        .toList()
+        .cast<UsersRecord>();
+    updatePage(() {});
+    if (perfilesConsultados.length == 0) {
+      estado = 'Falta completar el perfil de tu cuenta para asociar un equipo.';
+      updatePage(() {});
+      consultaCompleta = true;
+      updatePage(() {});
+      return;
+    }
+    if (perfilesConsultados.firstOrNull?.equipoRef != null) {
       tieneReferencia = true;
       updatePage(() {});
     }
-    if (perfilActual != null) {
+    if (perfilesConsultados.length > 0) {
       perfilDisponible = true;
       updatePage(() {});
       estado = 'Todavía no tenés un equipo asociado.';
@@ -92,7 +129,8 @@ class MiEquipoModel extends FlutterFlowModel<MiEquipoWidget> {
       final loop$1Items = equiposConsultados;
       if (loop$1Items == null || loop1Index >= loop$1Items.length) break;
       final currentLoop1Item = loop$1Items[loop1Index];
-      if (currentLoop1Item.reference == perfilActual?.equipoRef) {
+      if (currentLoop1Item.reference ==
+          perfilesConsultados.firstOrNull?.equipoRef) {
         addToEquipoActual(currentLoop1Item);
         updatePage(() {});
         tieneEquipo = true;
