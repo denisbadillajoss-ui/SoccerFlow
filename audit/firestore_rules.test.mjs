@@ -40,6 +40,14 @@ test('user cannot promote own role to admin',async()=>{
  assert.equal(r.status,403,'Profile permissions must protect privileged fields');
 });
 
+test('account creation can initialize jugador once without granting role escalation',async()=>{
+ await request('users/'+user.localId,'PATCH',{uid:{stringValue:user.localId},display_name:{stringValue:'Prueba local'},phone_number:{stringValue:'88888888'}},true);
+ let r=await request('users/'+user.localId+'?updateMask.fieldPaths=rol','PATCH',{rol:{stringValue:'jugador'}});
+ assert.equal(r.status,200,'FlutterFlow Create Account retains this native initialization');
+ r=await request('users/'+user.localId+'?updateMask.fieldPaths=rol','PATCH',{rol:{stringValue:'admin'}});
+ assert.equal(r.status,403,'Initialization must never allow promotion to admin');
+});
+
 test('user can complete own name and phone without changing identity',async()=>{
  const r=await request('users/'+user.localId+'?updateMask.fieldPaths=display_name&updateMask.fieldPaths=phone_number','PATCH',{
   display_name:{stringValue:'Perfil completo local'},phone_number:{stringValue:'89999999'},

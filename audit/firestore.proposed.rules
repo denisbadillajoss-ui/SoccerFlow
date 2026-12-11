@@ -15,8 +15,11 @@ service cloud.firestore {
         && request.resource.data.uid == request.auth.uid
         && (!('rol' in request.resource.data) || request.resource.data.rol == 'user');
       allow update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys()
-          .hasOnly(['display_name','phone_number','photo_url','equipoRef']);
+        && (request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['display_name','phone_number','photo_url','equipoRef'])
+          || (!('rol' in resource.data)
+            && request.resource.data.rol == 'jugador'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['rol'])));
       allow delete: if false;
     }
     match /equipos/{id} {
